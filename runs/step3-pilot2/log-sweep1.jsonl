@@ -1,0 +1,19 @@
+{"stage": "demos", "pairs": 40000, "seconds": 1.3989074170021922, "mb": 156.25, "label_mean": 0.01269767340272665, "label_sd": 0.34479841589927673, "label_saturated": 0.016575}
+{"stage": "calibration", "raw_mean": -9.217903773617309e-09, "raw_sd": 1.8621975073074282e-08, "offset_scaled": -0.2475007027387619}
+{"stage": "before", "predict_train_mean_mse": 0.09366999566555023, "predict_zero_mse": 0.09396493434906006, "mse": 0.3006420433521271, "corr": 0.004579055738336844}
+{"stage": "sweep", "lr": 0.004, "step": 1, "loss": 0.3692094087600708, "pinned": 0.0, "elapsed_seconds": 4.046302916998684}
+{"stage": "sweep", "lr": 0.004, "step": 2, "loss": 0.17049795389175415, "pinned": 0.0, "elapsed_seconds": 8.104398333001882}
+{"stage": "sweep", "lr": 0.004, "step": 3, "loss": 0.31018906831741333, "pinned": 0.0, "elapsed_seconds": 12.0394089170004}
+{"stage": "sweep", "lr": 0.004, "step": 25, "loss": 0.13963180780410767, "pinned": 0.0, "elapsed_seconds": 98.69662545800384}
+{"stage": "sweep-result", "lr": 0.004, "steps_run": 40, "early_loss": 0.27652553021907805, "late_loss": 0.2807630404829979, "late_pinned": 0.0, "max_pinned": 0.0, "stopped_pinned": false}
+{"stage": "sweep", "lr": 0.001, "step": 1, "loss": 0.3692093789577484, "pinned": 0.0, "elapsed_seconds": 3.9314274589996785}
+{"stage": "sweep", "lr": 0.001, "step": 2, "loss": 0.16754651069641113, "pinned": 0.0, "elapsed_seconds": 7.864068834001955}
+{"stage": "sweep", "lr": 0.001, "step": 3, "loss": 0.30117136240005493, "pinned": 0.0, "elapsed_seconds": 11.7982590419997}
+{"stage": "sweep", "lr": 0.001, "step": 25, "loss": 0.135183647274971, "pinned": 0.0, "elapsed_seconds": 98.83783762499661}
+{"stage": "sweep-result", "lr": 0.001, "steps_run": 40, "early_loss": 0.27869157791137694, "late_loss": 0.34998163133859633, "late_pinned": 0.0, "max_pinned": 0.0, "stopped_pinned": false}
+{"stage": "sweep", "lr": 0.0003, "step": 1, "loss": 0.369209349155426, "pinned": 0.0, "elapsed_seconds": 4.002822875001584}
+{"stage": "sweep", "lr": 0.0003, "step": 2, "loss": 0.1669383943080902, "pinned": 0.0, "elapsed_seconds": 8.022665457996482}
+{"stage": "sweep", "lr": 0.0003, "step": 3, "loss": 0.2990410625934601, "pinned": 0.0, "elapsed_seconds": 11.957442624996474}
+{"stage": "sweep", "lr": 0.0003, "step": 25, "loss": 0.14805476367473602, "pinned": 0.0, "elapsed_seconds": 98.72028224999667}
+{"stage": "sweep-result", "lr": 0.0003, "steps_run": 40, "early_loss": 0.27930774092674254, "late_loss": 0.3729544036090374, "late_pinned": 0.0, "max_pinned": 0.0, "stopped_pinned": false}
+{"stage": "stopped", "reason": "no learning rate lowered the loss without pinning"}

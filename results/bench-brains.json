@@ -1,0 +1,62 @@
+{
+  "device": "mps",
+  "decisions": 20,
+  "ticks_per_decision": 4,
+  "torch": "2.14.0",
+  "rows": [
+    {
+      "flies": 1,
+      "seconds_per_decision": 0.04374926874997982,
+      "ms_per_fly_decision": 43.74926874997982,
+      "realtime_factor": 1.1428762452177688,
+      "minutes_per_sim_minute": 0.8749853749995964,
+      "finite": true,
+      "mps_driver_mb": 1033
+    },
+    {
+      "flies": 3,
+      "seconds_per_decision": 0.0927350146000208,
+      "ms_per_fly_decision": 30.911671533340268,
+      "realtime_factor": 0.5391706704922306,
+      "minutes_per_sim_minute": 1.8547002920004159,
+      "finite": true,
+      "mps_driver_mb": 1033
+    },
+    {
+      "flies": 10,
+      "seconds_per_decision": 0.24276080830004504,
+      "ms_per_fly_decision": 24.276080830004503,
+      "realtime_factor": 0.20596405305341342,
+      "minutes_per_sim_minute": 4.855216166000901,
+      "finite": true,
+      "mps_driver_mb": 2057
+    },
+    {
+      "flies": 30,
+      "seconds_per_decision": 0.6855638228999851,
+      "ms_per_fly_decision": 22.852127429999502,
+      "realtime_factor": 0.07293266991320567,
+      "minutes_per_sim_minute": 13.7112764579997,
+      "finite": true,
+      "mps_driver_mb": 2057
+    },
+    {
+      "flies": 100,
+      "seconds_per_decision": 2.2137130854500358,
+      "ms_per_fly_decision": 22.137130854500356,
+      "realtime_factor": 0.022586486175029893,
+      "minutes_per_sim_minute": 44.27426170900071,
+      "finite": true,
+      "mps_driver_mb": 5257
+    },
+    {
+      "flies": 300,
+      "seconds_per_decision": 6.662526068750049,
+      "ms_per_fly_decision": 22.20842022916683,
+      "realtime_factor": 0.007504661067597213,
+      "minutes_per_sim_minute": 133.25052137500097,
+      "finite": true,
+      "mps_driver_mb": 13833
+    }
+  ]
+}
