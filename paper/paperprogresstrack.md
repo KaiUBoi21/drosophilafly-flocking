@@ -57,6 +57,10 @@ Run time estimate (2026-11-27): about 250 GPU hours for 428 conditions. 3D speed
 ## Log
 
 ### 2026-12-02, overnight (00:25 onward)
+- **05:00, first degree-preserving rewire (1 graph, 1 training seed, layouts 100-111): 0.681, higher than the real wiring's 0.432.** Teacher correlation 0.42 vs 0.025. Opposite to the RQ1 hypothesis, but see the next line.
+- **05:10, likely design flaw (CPU check, `results/read-input-check.json`):** in the real wiring the neurons being read get 0.15% of their input from Vision neurons (8% of them have any direct Vision input; median 3 steps from the eyes). After rewiring the whole graph it is 44% (99.8%; 1 step). The global rewire connects the eyes straight to the read neurons, so with a Trunk-only readout this comparison does not isolate "wiring beyond degree".
+- 05:15: built a prototype rewire that swaps connections only within the same region-to-region group (`scripts/make_block_rewire.py`): degrees kept, Vision share of read-neuron input stays 0.18%. NOT trained and not adopted; **user to decide**.
+- 05:00: queue restarted to add a blind run for the rewired graph.
 - Built region labels, damage tool (connection owned by the SENDING neuron), Trunk-only readout, scorer, job queue, progress views (`PROGRESS.md`, `progress.html`). Details: `../docs/step26-subgraph-tools.md`. 2D protocol written before comparison layouts were used: `protocol-2D.md`.
 - Corrections to the plan: unassigned neurons are 564 (not 565).
 - **Pilot (00:30-02:25, 115 min measured):** Trunk-only readout, real wiring, layouts 100-111: polarization **0.432** (gate 0.43, passes by 0.002; chance 0.28). Teacher correlation only 0.025; rounds 0.23, 0.46, 0.42, 0.20, 0.43. Treated as marginal.

@@ -1,0 +1,10 @@
+{
+ "seed": 0,
+ "edges_changed": 0.9997442416924612,
+ "read_input_share_by_region": {
+  "vision": 0.0018321028165162701,
+  "brain": 0.19861545224521726,
+  "trunk": 0.7994669491144086
+ },
+ "read_neurons_with_a_direct_vision_input": 0.08469202898550725
+}

@@ -1,0 +1,26 @@
+{
+ "measured": {
+  "read_neurons": 2208,
+  "input_share_by_region": {
+   "vision": 0.001510705570593494,
+   "brain": 0.17345921361554498,
+   "trunk": 0.8249673674901747
+  },
+  "read_neurons_with_a_direct_vision_input": 0.08469202898550725,
+  "median_hops_from_photoreceptors": 3.0,
+  "share_within_4_hops": 1.0,
+  "share_unreached": 0.0
+ },
+ "rewire_00": {
+  "read_neurons": 2208,
+  "input_share_by_region": {
+   "vision": 0.44023794396622007,
+   "brain": 0.3600424310916448,
+   "trunk": 0.19955282427268348
+  },
+  "read_neurons_with_a_direct_vision_input": 0.9981884057971014,
+  "median_hops_from_photoreceptors": 1.0,
+  "share_within_4_hops": 1.0,
+  "share_unreached": 0.0
+ }
+}

@@ -1,8 +1,8 @@
 # Project progress
 
-Updated 2026-12-02 03:05. Deadline: paper 2026-12-31. All flocking results are **TAUGHT**.
+Updated 2026-12-02 05:03. Deadline: paper 2026-12-31. All flocking results are **TAUGHT**.
 
-**Now:** running trunk-rewire_00-s2 (started 03:05)
+**Now:** running trunk-rewire_00-s2__intact (started 05:01)
 
 
 
@@ -11,10 +11,11 @@ Updated 2026-12-02 03:05. Deadline: paper 2026-12-31. All flocking results are *
 |---|---|---|---|
 | pilot-trunk-real-s2 | done |  | polarization 0.432, finished 02:25 |
 | pilot gate (layouts 100-111) | PASS, marginal |  | 0.432 vs 0.43; teacher correlation 0.025, so confirming on new layouts (protocol amendment 1) |
-| pilot-trunk-real-s2__blind | done | 19.5 | polarization 0.323, finished 02:46 |
-| pilot-trunk-real-s2__intact | done | 19.5 | polarization 0.580, finished 03:05 |
+| pilot-trunk-real-s2__blind | done |  | polarization 0.323 (finished earlier) |
+| pilot-trunk-real-s2__intact | done |  | polarization 0.580 (finished earlier) |
 | Trunk readout confirmation (layouts 200-211) | PASS |  | intact 0.580, blind 0.323 |
-| trunk-rewire_00-s2 | running |  | started 03:05, estimate 121 min |
+| trunk-rewire_00-s2 | done |  | polarization 0.681 (finished earlier) |
+| trunk-rewire_00-s2__intact | running |  | started 05:01, estimate 20 min |
 
 ## Training
 | Training run | Round | Layouts | Polarization | Held-out corr |
@@ -24,12 +25,18 @@ Updated 2026-12-02 03:05. Deadline: paper 2026-12-31. All flocking results are *
 | pilot-trunk-real-s2 | round2 | 3 | 0.419 | 0.07 |
 | pilot-trunk-real-s2 | round3 | 3 | 0.203 | 0.03 |
 | pilot-trunk-real-s2 | round4 | 12 | 0.432 | 0.03 |
+| trunk-rewire_00-s2 | round0 | 3 | 0.376 | 0.42 |
+| trunk-rewire_00-s2 | round1 | 3 | 0.268 | 0.45 |
+| trunk-rewire_00-s2 | round2 | 3 | 0.372 | 0.47 |
+| trunk-rewire_00-s2 | round3 | 3 | 0.552 | 0.43 |
+| trunk-rewire_00-s2 | round4 | 12 | 0.681 | 0.42 |
 
 ## Damage conditions (2D, layouts 200-211)
 | Condition | Layouts | Polarization | Largest group | Formation rate | R (retained) |
 |---|---|---|---|---|---|
 | pilot-trunk-real-s2__blind | 12 | 0.323 (sd 0.17) | 0.30 | 0.25 | 0.00 |
 | pilot-trunk-real-s2__intact | 12 | 0.580 (sd 0.16) | 0.35 | 0.75 | 1.00 |
+| trunk-rewire_00-s2__intact | 1 | 0.929 (sd 0.00) | 0.83 | 1.00 |  |
 
 ## Graphs
 ![training](figures/training.svg)

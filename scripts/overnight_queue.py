@@ -39,7 +39,7 @@ def job(name, est, args, done_file):
     j = {'name': name, 'state': 'waiting', 'note': f'estimate {est:.0f} min'}; state['jobs'].append(j)
     d = read(done_file)
     if d and d.get('complete'):
-        j['state'] = 'done'; return True
+        j['state'] = 'done'; j['note'] = f"polarization {d.get('final_polarization', d.get('polarization')):.3f} (finished earlier)"; return True
     if time.time() + est*60 > COMPUTE_END:
         j['state'] = 'skipped'; j['note'] = f'would not finish by 08:05 (estimate {est:.0f} min at {clock()})'; tick(); return False
     log = ROOT/'runs'/f'{name}.log'; t0 = time.time()
@@ -101,6 +101,7 @@ def main():
         ro = PILOT; rname = 'trunk-rewire_00-s2'
         if train(rname, 'trunk', 'rewire_00'):
             cond('intact', [], rname, 'rewire_00')
+            cond('blind', ['--blind'], rname, 'rewire_00')      # added 05:00: the rewired result needs its own blind control
     else:
         ro = 'step23-real-s3'; rname = 'oldrecipe-rewire_00-s2'
         cond('intact', [], ro)
