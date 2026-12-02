@@ -1,0 +1,65 @@
+{"stage": "round0", "heldout_mse": 0.2931963801383972, "heldout_corr": 0.5844813015930139, "loop_seconds": 192.41266845798236, "polarization": 0.3087964431470027, "largest_cluster": 0.33359374999999997, "chance": 0.2818012851568638}
+{"stage": "collected", "round": 1, "beta": 0.5, "seconds": 385.86895987502066, "pool_groups": 12, "new_label_mean": 0.040757279843091965, "new_label_sd": 0.6724746823310852}
+{"round": 1, "step": 1, "loss": 0.37670788168907166, "pinned": 0.0, "elapsed_seconds": 4.141663417016389}
+{"round": 1, "step": 2, "loss": 0.4242359697818756, "pinned": 0.0, "elapsed_seconds": 8.155081250006333}
+{"round": 1, "step": 3, "loss": 0.47035205364227295, "pinned": 0.125, "elapsed_seconds": 12.130350375024136}
+{"round": 1, "step": 25, "loss": 0.14793366193771362, "pinned": 0.09375, "elapsed_seconds": 100.07537274999777}
+{"round": 1, "step": 50, "loss": 0.2766970992088318, "pinned": 0.03125, "elapsed_seconds": 198.81885450001573}
+{"round": 1, "step": 75, "loss": 0.8214145302772522, "pinned": 0.0, "elapsed_seconds": 297.19683383300435}
+{"round": 1, "step": 100, "loss": 0.2471100091934204, "pinned": 0.0, "elapsed_seconds": 395.5743943330017}
+{"round": 1, "step": 125, "loss": 0.3286988139152527, "pinned": 0.09375, "elapsed_seconds": 494.0103067920136}
+{"round": 1, "step": 150, "loss": 0.18999528884887695, "pinned": 0.03125, "elapsed_seconds": 592.4130882919999}
+{"round": 1, "step": 175, "loss": 0.10813570767641068, "pinned": 0.0, "elapsed_seconds": 690.9858455420181}
+{"round": 1, "step": 200, "loss": 0.34396424889564514, "pinned": 0.0625, "elapsed_seconds": 789.4087455830013}
+{"round": 1, "step": 225, "loss": 0.18451960384845734, "pinned": 0.0, "elapsed_seconds": 887.8353178329999}
+{"round": 1, "step": 250, "loss": 0.29448291659355164, "pinned": 0.0, "elapsed_seconds": 986.2522503750224}
+{"round": 1, "step": 275, "loss": 0.22531074285507202, "pinned": 0.0625, "elapsed_seconds": 1084.6952122080256}
+{"round": 1, "step": 300, "loss": 0.13497912883758545, "pinned": 0.0, "elapsed_seconds": 1183.1470535830013}
+{"round": 1, "step": 325, "loss": 0.2922396659851074, "pinned": 0.0, "elapsed_seconds": 1281.5735734170012}
+{"round": 1, "step": 350, "loss": 0.3327289819717407, "pinned": 0.0, "elapsed_seconds": 1380.6883245000208}
+{"round": 1, "step": 375, "loss": 0.23759666085243225, "pinned": 0.0, "elapsed_seconds": 1480.2964695000264}
+{"round": 1, "step": 400, "loss": 0.4037158489227295, "pinned": 0.0, "elapsed_seconds": 1579.8944452920114}
+{"stage": "round1", "heldout_mse": 0.27572599053382874, "heldout_corr": 0.6225233805925777, "loop_seconds": 194.66910329202074, "polarization": 0.2633601150591858, "largest_cluster": 0.28984375000000007, "chance": 0.2818012851568638}
+{"stage": "collected", "round": 2, "beta": 0.25, "seconds": 389.43566958300653, "pool_groups": 16, "new_label_mean": 0.020785218104720116, "new_label_sd": 0.642576277256012}
+{"round": 2, "step": 1, "loss": 0.3081894516944885, "pinned": 0.0, "elapsed_seconds": 3.9966662079968955}
+{"round": 2, "step": 2, "loss": 0.2588704228401184, "pinned": 0.09375, "elapsed_seconds": 7.990995208005188}
+{"round": 2, "step": 3, "loss": 0.2428767830133438, "pinned": 0.0, "elapsed_seconds": 11.974703625019174}
+{"round": 2, "step": 25, "loss": 0.39477095007896423, "pinned": 0.0, "elapsed_seconds": 99.52441729101702}
+{"round": 2, "step": 50, "loss": 0.19204246997833252, "pinned": 0.0, "elapsed_seconds": 199.00451720799902}
+{"round": 2, "step": 75, "loss": 0.5022366046905518, "pinned": 0.0, "elapsed_seconds": 297.9618253330118}
+{"round": 2, "step": 100, "loss": 0.25425437092781067, "pinned": 0.0, "elapsed_seconds": 396.20619145801174}
+{"round": 2, "step": 125, "loss": 0.16795238852500916, "pinned": 0.0, "elapsed_seconds": 494.4399462910078}
+{"round": 2, "step": 150, "loss": 0.7008616924285889, "pinned": 0.0, "elapsed_seconds": 592.6866557910107}
+{"round": 2, "step": 175, "loss": 0.26772135496139526, "pinned": 0.0625, "elapsed_seconds": 690.9291754160076}
+{"round": 2, "step": 200, "loss": 0.34333181381225586, "pinned": 0.0, "elapsed_seconds": 789.1775333330152}
+{"round": 2, "step": 225, "loss": 0.18497493863105774, "pinned": 0.0, "elapsed_seconds": 888.0467332080007}
+{"round": 2, "step": 250, "loss": 0.2739168405532837, "pinned": 0.0, "elapsed_seconds": 986.3923945830029}
+{"round": 2, "step": 275, "loss": 0.22009535133838654, "pinned": 0.0, "elapsed_seconds": 1084.670753000013}
+{"round": 2, "step": 300, "loss": 0.11997965723276138, "pinned": 0.0625, "elapsed_seconds": 1182.9391414580168}
+{"round": 2, "step": 325, "loss": 0.18857213854789734, "pinned": 0.03125, "elapsed_seconds": 1281.2444960410066}
+{"round": 2, "step": 350, "loss": 0.5188829898834229, "pinned": 0.0, "elapsed_seconds": 1379.7577292500064}
+{"round": 2, "step": 375, "loss": 0.2066737413406372, "pinned": 0.0, "elapsed_seconds": 1478.0673552080116}
+{"round": 2, "step": 400, "loss": 0.22847312688827515, "pinned": 0.0, "elapsed_seconds": 1576.3562230000098}
+{"stage": "round2", "heldout_mse": 0.28234705328941345, "heldout_corr": 0.6200696759970362, "loop_seconds": 192.49360529199475, "polarization": 0.22708266407062183, "largest_cluster": 0.56953125, "chance": 0.2818012851568638}
+{"stage": "collected", "round": 3, "beta": 0.0, "seconds": 385.86032479201094, "pool_groups": 20, "new_label_mean": 0.0005155086400918663, "new_label_sd": 0.6208592057228088}
+{"round": 3, "step": 1, "loss": 0.23473477363586426, "pinned": 0.28125, "elapsed_seconds": 3.918511584022781}
+{"round": 3, "step": 2, "loss": 0.17759892344474792, "pinned": 0.0, "elapsed_seconds": 7.835044417006429}
+{"round": 3, "step": 3, "loss": 0.21201619505882263, "pinned": 0.0625, "elapsed_seconds": 11.751403542002663}
+{"round": 3, "step": 25, "loss": 0.18808363378047943, "pinned": 0.0, "elapsed_seconds": 97.88840950001031}
+{"round": 3, "step": 50, "loss": 0.10578106343746185, "pinned": 0.0, "elapsed_seconds": 195.7799118750263}
+{"round": 3, "step": 75, "loss": 0.6561963558197021, "pinned": 0.0625, "elapsed_seconds": 293.68863050002255}
+{"round": 3, "step": 100, "loss": 0.45002853870391846, "pinned": 0.0, "elapsed_seconds": 391.6179180840263}
+{"round": 3, "step": 125, "loss": 0.16882121562957764, "pinned": 0.0, "elapsed_seconds": 489.55579258402577}
+{"round": 3, "step": 150, "loss": 0.21822945773601532, "pinned": 0.09375, "elapsed_seconds": 587.4765996250208}
+{"round": 3, "step": 175, "loss": 0.19182348251342773, "pinned": 0.0, "elapsed_seconds": 685.3927936250111}
+{"round": 3, "step": 200, "loss": 0.15300947427749634, "pinned": 0.0625, "elapsed_seconds": 783.3108369170222}
+{"round": 3, "step": 225, "loss": 0.4445730745792389, "pinned": 0.0, "elapsed_seconds": 881.230054042011}
+{"round": 3, "step": 250, "loss": 0.29729747772216797, "pinned": 0.0, "elapsed_seconds": 979.1473953750101}
+{"round": 3, "step": 275, "loss": 0.14643077552318573, "pinned": 0.0, "elapsed_seconds": 1077.1249737090257}
+{"round": 3, "step": 300, "loss": 0.41841185092926025, "pinned": 0.15625, "elapsed_seconds": 1176.2402527920203}
+{"round": 3, "step": 325, "loss": 0.5912325382232666, "pinned": 0.0, "elapsed_seconds": 1275.3490086670208}
+{"round": 3, "step": 350, "loss": 0.3856189250946045, "pinned": 0.0, "elapsed_seconds": 1374.4470477920258}
+{"round": 3, "step": 375, "loss": 0.0685025304555893, "pinned": 0.125, "elapsed_seconds": 1473.5490912090172}
+{"round": 3, "step": 400, "loss": 0.3374530076980591, "pinned": 0.0, "elapsed_seconds": 1571.803911459021}
+{"stage": "round3", "heldout_mse": 0.27561187744140625, "heldout_corr": 0.6298019409733232, "loop_seconds": 192.44501062500058, "polarization": 0.2655604798637796, "largest_cluster": 0.7453125, "chance": 0.2818012851568638}
+{"stage": "done"}

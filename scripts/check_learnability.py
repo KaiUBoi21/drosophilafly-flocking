@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from flocking.teach import collect_demos
 from flocking.world import IMAGE_H, IMAGE_W, SKY, FLOOR, FLY
-from flocking.agents import VisualMass
+from flocking.agents import VisualMass, Boids, Couzin, ParkerBoids
 
 BG = np.where(np.arange(IMAGE_H)[:, None] < IMAGE_H//2, SKY, FLOOR).astype(np.float32)
 
@@ -92,15 +92,16 @@ def fit(model, xtr, ytr, xva, yva, epochs, lr, device, batch=256, seed=0):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--epochs', type=int, default=30)
+    p.add_argument('--teacher', choices=['boids', 'couzin', 'parker'], default='boids')
     p.add_argument('--device', default='mps')
     args = p.parse_args()
     torch.manual_seed(0)
     t_all = time.perf_counter()
-    Xn, Yn = collect_demos(10, 10, 400, noise=0.15)                     # identical to the pilots
+    Xn, Yn = collect_demos(10, 10, 400, noise=0.15, teacher_cls={'boids': Boids, 'couzin': Couzin, 'parker': ParkerBoids}[args.teacher])                     # identical to the pilots
     C = contrast(Xn); del Xn
     tr, va, te = slice(0, 7), slice(7, 8), slice(8, 10)
     base = float(Yn[tr].mean())
-    report = {'label': 'TAUGHT (Boids teacher), imitation only; plain networks, not the fly brain',
+    report = {'label': f'TAUGHT ({args.teacher} teacher), imitation only; plain networks, not the fly brain',
               'split': 'train groups 0-6, stopping group 7, test groups 8-9', 'input': 'contrast eye', 'models': {}}
 
     # hand-made pixel rule, scored on its correlation with the teacher (its scale is arbitrary)
@@ -125,7 +126,7 @@ def main():
         print(json.dumps({'model': name, 'test': res['test'], 'train_mse': res['train']['mse'], 'best_epoch': res['best_epoch'], 'seconds': res['seconds']}), flush=True)
         del S
     report['total_seconds'] = time.perf_counter() - t_all
-    (ROOT/'results'/'step3-learnability.json').write_text(json.dumps(report, indent=2))
+    (ROOT/'results'/('step3-learnability.json' if args.teacher == 'boids' else f'step3-learnability-{args.teacher}.json')).write_text(json.dumps(report, indent=2))
 
 
 def C_to_images(c):

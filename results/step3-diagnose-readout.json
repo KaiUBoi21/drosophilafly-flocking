@@ -1,0 +1,61 @@
+{
+  "label": "TAUGHT (Couzin teacher), diagnostic only, brain untrained",
+  "episodes": 7,
+  "steps": 200,
+  "settle": 20,
+  "pixels_8x16_1frame": {
+    "lambda": 1000.0,
+    "test_mse": 1.8734290532061733,
+    "do_nothing_mse": 0.043551857070095616,
+    "corr": 0.09035188972069873,
+    "r2": -42.016054405922034
+  },
+  "pixels_8x16_4frames": {
+    "lambda": 1.0,
+    "test_mse": 713.3412523227986,
+    "do_nothing_mse": 0.043551857070095616,
+    "corr": 0.08216794419050749,
+    "r2": -16378.123654238068
+  },
+  "retina+ones (pilot 4)": {
+    "feature_seconds": 370.4852175420092,
+    "motor_dims": 708,
+    "motor_state_sd_over_time": 1.449629394301155e-07,
+    "motor_state_mean": 3.775217294332833e-07,
+    "motor": {
+      "lambda": 1.0,
+      "test_mse": 0.0421847909912471,
+      "do_nothing_mse": 0.043551857070095616,
+      "corr": 0.21508439295067022,
+      "r2": 0.0313893866029239
+    },
+    "hidden4000": {
+      "lambda": 10.0,
+      "test_mse": 295.9065426544496,
+      "do_nothing_mse": 0.043551857070095616,
+      "corr": 0.11016312616092955,
+      "r2": -6793.34959979308
+    }
+  },
+  "random map (pilots 1-2)": {
+    "feature_seconds": 349.7423139169987,
+    "motor_dims": 708,
+    "motor_state_sd_over_time": 2.252481046127741e-08,
+    "motor_state_mean": 2.0823998525543175e-08,
+    "motor": {
+      "lambda": 1000.0,
+      "test_mse": 0.042377531350490265,
+      "do_nothing_mse": 0.043551857070095616,
+      "corr": 0.16932796166136638,
+      "r2": 0.02696384950279629
+    },
+    "hidden4000": {
+      "lambda": 10.0,
+      "test_mse": 5.251048610448211,
+      "do_nothing_mse": 0.043551857070095616,
+      "corr": -0.0015412862030550374,
+      "r2": -119.57002763387979
+    }
+  },
+  "total_seconds": 755.8091617499886
+}

@@ -1,0 +1,30 @@
+{
+ "id": 15,
+ "seed": 1015,
+ "per_edge": 10.0,
+ "seconds": 42.8,
+ "log": [
+  "checkpoint attempts_per_edge 1.0 accepted_per_edge 0.987 slots_unchanged 0.13893",
+  "checkpoint attempts_per_edge 2.0 accepted_per_edge 1.974 slots_unchanged 0.01936",
+  "checkpoint attempts_per_edge 3.0 accepted_per_edge 2.960 slots_unchanged 0.00271",
+  "checkpoint attempts_per_edge 4.0 accepted_per_edge 3.947 slots_unchanged 0.00039",
+  "checkpoint attempts_per_edge 5.0 accepted_per_edge 4.933 slots_unchanged 0.00007",
+  "checkpoint attempts_per_edge 6.0 accepted_per_edge 5.919 slots_unchanged 0.00003",
+  "checkpoint attempts_per_edge 7.0 accepted_per_edge 6.906 slots_unchanged 0.00002",
+  "checkpoint attempts_per_edge 8.0 accepted_per_edge 7.892 slots_unchanged 0.00002",
+  "checkpoint attempts_per_edge 9.0 accepted_per_edge 8.879 slots_unchanged 0.00002",
+  "checkpoint attempts_per_edge 10.0 accepted_per_edge 9.865 slots_unchanged 0.00002",
+  "done attempts 255631970 accepted 252180710 noop 8391 existing_selfloop 1997 new_selfloop 7383 duplicate 3433489 accept_rate 0.9865"
+ ],
+ "diagnostics": {
+  "in_degree_equal": true,
+  "out_degree_equal": true,
+  "n_duplicates": 0,
+  "self_loops_orig": 101,
+  "self_loops_new": 101,
+  "edge_overlap_frac": 0.005866128559741569,
+  "slots_unchanged_frac": 1.8229331800713347e-05,
+  "reciprocity_orig": 0.2988661003551316,
+  "reciprocity_new": 0.005179751186833165
+ }
+}

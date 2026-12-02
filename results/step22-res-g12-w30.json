@@ -1,0 +1,309 @@
+{
+  "config": {
+    "graph": "measured",
+    "delays": 4,
+    "neurons": 1500,
+    "rounds": 4,
+    "betas": "0.5,0.25,0,0,0,0",
+    "collect_eps": 4,
+    "flies": 10,
+    "demo_steps": 400,
+    "loop_steps": 400,
+    "loop_seeds": "100,101,102",
+    "final_seeds": "100,101,102,103,104,105,106,107,108,109,110,111",
+    "teacher": "local",
+    "align_gain": 12.0,
+    "seed": 2,
+    "label_weight": 30.0,
+    "smoke": false,
+    "name": "step22-res-g12-w30",
+    "device": "mps"
+  },
+  "label": "TAUGHT (parker teacher), imitation + DAgger; frozen connectome reservoir + ridge readout",
+  "rounds": [
+    {
+      "round": 1,
+      "beta": 0.5,
+      "pool_groups": 12,
+      "collect_seconds": 769.4662705829833,
+      "fit_seconds": 44.48339020903222,
+      "heldout_mse": 0.35199275612831116,
+      "heldout_corr": 0.47083744492416335,
+      "closed_loop": {
+        "runs": [
+          {
+            "polarization": 0.23881047012400813,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.4671875,
+            "nn_mean": 7.23886326700449,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 100
+          },
+          {
+            "polarization": 0.21528783382382244,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.49687499999999996,
+            "nn_mean": 6.858409531414509,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 101
+          },
+          {
+            "polarization": 0.20211335190106183,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.3671875,
+            "nn_mean": 7.906175173819065,
+            "contacts_per_fly_minute": 0.75,
+            "seed": 102
+          }
+        ],
+        "polarization_all": 0.21873721861629747,
+        "largest_cluster_all": 0.4437499999999999,
+        "bumps_all": 0.25,
+        "chance": 0.2818012851568638
+      }
+    },
+    {
+      "round": 2,
+      "beta": 0.25,
+      "pool_groups": 16,
+      "collect_seconds": 778.4953512920183,
+      "fit_seconds": 46.3594250419992,
+      "heldout_mse": 0.3521445393562317,
+      "heldout_corr": 0.4666025787283417,
+      "closed_loop": {
+        "runs": [
+          {
+            "polarization": 0.4650515983812511,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.4125,
+            "nn_mean": 7.104407146573067,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 100
+          },
+          {
+            "polarization": 0.5220615523867309,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.34843749999999996,
+            "nn_mean": 7.640276446938515,
+            "contacts_per_fly_minute": 2.25,
+            "seed": 101
+          },
+          {
+            "polarization": 0.3851738094817847,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.40312499999999996,
+            "nn_mean": 7.62592675536871,
+            "contacts_per_fly_minute": 4.5,
+            "seed": 102
+          }
+        ],
+        "polarization_all": 0.4574289867499222,
+        "largest_cluster_all": 0.3880208333333333,
+        "bumps_all": 2.25,
+        "chance": 0.2818012851568638
+      }
+    },
+    {
+      "round": 3,
+      "beta": 0.0,
+      "pool_groups": 20,
+      "collect_seconds": 778.5941343749873,
+      "fit_seconds": 48.30235699994955,
+      "heldout_mse": 0.3706235885620117,
+      "heldout_corr": 0.42757368237536336,
+      "closed_loop": {
+        "runs": [
+          {
+            "polarization": 0.43160717794671655,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.44687499999999997,
+            "nn_mean": 7.570975191891193,
+            "contacts_per_fly_minute": 1.5,
+            "seed": 100
+          },
+          {
+            "polarization": 0.45533674769103527,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.409375,
+            "nn_mean": 7.684723429381847,
+            "contacts_per_fly_minute": 3.0,
+            "seed": 101
+          },
+          {
+            "polarization": 0.3004884556867182,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.484375,
+            "nn_mean": 6.982294015586376,
+            "contacts_per_fly_minute": 1.5,
+            "seed": 102
+          }
+        ],
+        "polarization_all": 0.39581079377482337,
+        "largest_cluster_all": 0.44687499999999997,
+        "bumps_all": 2.0,
+        "chance": 0.2818012851568638
+      }
+    },
+    {
+      "round": 4,
+      "beta": 0.0,
+      "pool_groups": 24,
+      "collect_seconds": 770.2413642499596,
+      "fit_seconds": 49.574719250027556,
+      "heldout_mse": 0.38417625427246094,
+      "heldout_corr": 0.3975988677274445,
+      "closed_loop": {
+        "runs": [
+          {
+            "polarization": 0.9258742881938815,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.6265625,
+            "nn_mean": 5.841412760317326,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 100
+          },
+          {
+            "polarization": 0.8863739389926195,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.7453125,
+            "nn_mean": 5.356243152171373,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 101
+          },
+          {
+            "polarization": 0.6102076345123351,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.6812500000000001,
+            "nn_mean": 5.892372466623783,
+            "contacts_per_fly_minute": 1.5,
+            "seed": 102
+          },
+          {
+            "polarization": 0.7691646697930992,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.7593749999999999,
+            "nn_mean": 5.215417891740799,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 103
+          },
+          {
+            "polarization": 0.8166244802996516,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.828125,
+            "nn_mean": 5.311260610818863,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 104
+          },
+          {
+            "polarization": 0.8831226262263954,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.8359375,
+            "nn_mean": 5.64996350556612,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 105
+          },
+          {
+            "polarization": 0.7720671314746141,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.6796875,
+            "nn_mean": 7.734942048788071,
+            "contacts_per_fly_minute": 1.5,
+            "seed": 106
+          },
+          {
+            "polarization": 0.8112727436237037,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.6828125,
+            "nn_mean": 5.2211053147912025,
+            "contacts_per_fly_minute": 0.75,
+            "seed": 107
+          },
+          {
+            "polarization": 0.7289596642949618,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.7,
+            "nn_mean": 6.698814161121845,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 108
+          },
+          {
+            "polarization": 0.495100025087595,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.5531250000000001,
+            "nn_mean": 5.713124938309193,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 109
+          },
+          {
+            "polarization": 0.8175205867737532,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.4671875,
+            "nn_mean": 6.26795832067728,
+            "contacts_per_fly_minute": 0.0,
+            "seed": 110
+          },
+          {
+            "polarization": 0.6980690732598305,
+            "random_polarization": 0.2818012851568638,
+            "largest_cluster": 0.7046875,
+            "nn_mean": 6.4103530421853065,
+            "contacts_per_fly_minute": 2.25,
+            "seed": 111
+          }
+        ],
+        "polarization_all": 0.7678630718777034,
+        "largest_cluster_all": 0.6886718749999999,
+        "bumps_all": 0.5,
+        "chance": 0.28180128515686376
+      }
+    }
+  ],
+  "lambda": {
+    "chosen": 100.0,
+    "val_mse": {
+      "0.1": 1.409164309501648,
+      "1": 1.4796892404556274,
+      "10": 0.5187620520591736,
+      "100.0": 0.48956865072250366,
+      "1000.0": 0.505363941192627,
+      "10000.0": 0.5100697875022888,
+      "100000.0": 0.5022906064987183
+    }
+  },
+  "round0": {
+    "heldout_mse": 0.36122390627861023,
+    "heldout_corr": 0.4621295840771338,
+    "closed_loop": {
+      "runs": [
+        {
+          "polarization": 0.2738463503192179,
+          "random_polarization": 0.2818012851568638,
+          "largest_cluster": 0.41874999999999996,
+          "nn_mean": 7.177015542984009,
+          "contacts_per_fly_minute": 1.5,
+          "seed": 100
+        },
+        {
+          "polarization": 0.529670157469809,
+          "random_polarization": 0.2818012851568638,
+          "largest_cluster": 0.4140625,
+          "nn_mean": 7.350357420742512,
+          "contacts_per_fly_minute": 0.75,
+          "seed": 101
+        },
+        {
+          "polarization": 0.5772442275192589,
+          "random_polarization": 0.2818012851568638,
+          "largest_cluster": 0.40312499999999996,
+          "nn_mean": 7.010447546839714,
+          "contacts_per_fly_minute": 0.0,
+          "seed": 102
+        }
+      ],
+      "polarization_all": 0.46025357843609527,
+      "largest_cluster_all": 0.4119791666666666,
+      "bumps_all": 0.75,
+      "chance": 0.2818012851568638
+    }
+  }
+}

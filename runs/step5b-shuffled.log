@@ -1,0 +1,11 @@
+{"stage": "neuron-selection", "seconds": 98.06377904099645, "n_features": 2208, "sd_top": 0.32025038735069294, "sd_at_cut": 0.06017066307655849, "sd_motor_mean": 0.0006758779031471373}
+{"stage": "features", "seconds": 971.3294237080263, "shape": [10, 10, 400, 2208]}
+{"stage": "baselines", "do_nothing_mse": 0.45856112241744995}
+{"stage": "lambda", "chosen": 100.0, "val_mse": {"0.1": 0.2605295479297638, "1": 0.23622985184192657, "10": 0.23249630630016327, "100.0": 0.22984105348587036, "1000.0": 0.2370780110359192, "10000.0": 0.27431395649909973, "100000.0": 0.33449575304985046}}
+{"stage": "round0-fit", "seconds": 43.34240725002019}
+{"stage": "round0", "heldout_mse": 0.23386381566524506, "heldout_corr": 0.7009556815106758, "polarization_all": 0.33850062886873883, "largest_cluster_all": 0.5869791666666667, "bumps_all": 3.75, "chance": 0.2818012851568638}
+{"stage": "round1", "heldout_mse": 0.23016445338726044, "heldout_corr": 0.7068704768572223, "polarization_all": 0.40585761472660425, "largest_cluster_all": 0.5546875, "bumps_all": 2.75, "chance": 0.2818012851568638}
+{"stage": "round2", "heldout_mse": 0.23060280084609985, "heldout_corr": 0.7060410630502102, "polarization_all": 0.37111254229481955, "largest_cluster_all": 0.578125, "bumps_all": 3.75, "chance": 0.2818012851568638}
+{"stage": "round3", "heldout_mse": 0.2323148399591446, "heldout_corr": 0.7027666279978493, "polarization_all": 0.4638116414862452, "largest_cluster_all": 0.8333333333333334, "bumps_all": 2.25, "chance": 0.2818012851568638}
+{"stage": "round4", "heldout_mse": 0.23428894579410553, "heldout_corr": 0.6991807127909835, "polarization_all": 0.299054741631456, "largest_cluster_all": 0.6493489583333334, "bumps_all": 5.0, "chance": 0.28180128515686376}
+{"stage": "done"}

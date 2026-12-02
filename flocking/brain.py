@@ -35,8 +35,14 @@ class FlockPolicy(StreetPolicy):
     to the mean light level). A blank view then drives nothing. eye='raw' is the street input.
     """
 
-    def __init__(self, *args, eye='contrast', **kwargs):
+    def __init__(self, *args, eye='contrast', feature_ids=None, uniform_signs=False, trainable_readout=False, **kwargs):
         super().__init__(*args, **kwargs)
+        if trainable_readout:       # learnable per-motor-neuron gain on the calibrated random readout (starts at 1)
+            self.decoder_gain = torch.nn.Parameter(torch.ones(1, len(self.motor_ids)))
+        if uniform_signs:
+            self.input_signs.fill_(1.0)
+        if feature_ids is not None:
+            self.feature_ids.copy_(torch.as_tensor(feature_ids, dtype=torch.long))
         self.register_buffer('readout_offset', torch.zeros(()))
         self.register_buffer('contrast_eye', torch.tensor(eye == 'contrast'))
         bg = np.where(np.arange(IMAGE_H)[:, None] < IMAGE_H//2, SKY, FLOOR)*np.ones((1, 64))
@@ -51,7 +57,8 @@ class FlockPolicy(StreetPolicy):
         return drive
 
     def readout(self, state):
-        raw = (state[self.motor_ids].T @ self.decoder.T)[:, 0]
+        dec = self.decoder*self.decoder_gain if hasattr(self, 'decoder_gain') else self.decoder
+        raw = (state[self.motor_ids].T @ dec.T)[:, 0]
         return E.MAX_STEER*torch.tanh(raw - self.readout_offset)
 
     def calibrate_sequences(self, seqs, settle=20, until=60):
@@ -68,13 +75,21 @@ class FlockPolicy(StreetPolicy):
         return {'raw_mean': float(raw.mean()), 'raw_sd': float(raw.std()), 'offset_scaled': float(self.readout_offset)}
 
 
-def build_policy(graph_mode='measured', seed=123, flock=True, eye='contrast'):
-    graph = dict(np.load(GRAPH/'graph.npz'))
+def build_policy(graph_mode='measured', seed=123, flock=True, eye='contrast', retina=False, retina_flip=(False, False), uniform_signs=False, trainable_readout=False, graph=None):
+    # graph: optional replacement connectome (rewired/damaged). The eye map below always comes from the real graph.
+    graph = dict(np.load(GRAPH/'graph.npz')) if graph is None else graph
     if graph_mode == 'shuffled':
         graph['col'] = np.random.default_rng(20260910).permutation(len(graph['crow']) - 1)[graph['col']]
     classes = np.asarray(feather.read_table(GRAPH/'nodes.feather')['superclass'].fill_null('').to_pylist())
     ids = np.flatnonzero(classes == 'ol_sensory'), np.flatnonzero(classes == 'vnc_motor')
-    return FlockPolicy(graph, *ids, seed, eye=eye) if flock else StreetPolicy(graph, *ids, seed)
+    if not flock:
+        return StreetPolicy(graph, *ids, seed)
+    feat = None
+    if retina:
+        from .retina import build_feature_ids
+        fallback = np.random.default_rng(seed).integers(0, E.PIXELS if hasattr(E, 'PIXELS') else 2048, len(ids[0]))
+        feat, _ = build_feature_ids(dict(np.load(GRAPH/'graph.npz')), GRAPH/'nodes.feather', ids[0], fallback, *retina_flip)
+    return FlockPolicy(graph, *ids, seed, eye=eye, feature_ids=feat, uniform_signs=uniform_signs, trainable_readout=trainable_readout)
 
 
 def load_policy(checkpoint, device='mps', graph_mode=None):
@@ -82,7 +97,8 @@ def load_policy(checkpoint, device='mps', graph_mode=None):
     assert cfg['model'] == 'connectome', cfg['model']
     flock = 'readout_offset' in ck['model']
     eye = 'contrast' if bool(ck['model'].get('contrast_eye', False)) else 'raw'
-    policy = build_policy(graph_mode or cfg.get('graph_mode', 'measured'), cfg['seed'], flock=flock, eye=eye)
+    policy = build_policy(graph_mode or cfg.get('graph_mode', 'measured'), cfg['seed'], flock=flock, eye=eye,
+                          trainable_readout='decoder_gain' in ck['model'])   # feature_ids come from the checkpoint
     policy.load_state_dict(ck['model'], strict='contrast_eye' in ck['model'] or not flock)
     return policy.to(device).eval(), cfg
 

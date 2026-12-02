@@ -1,0 +1,82 @@
+[
+  {
+    "n": 10,
+    "r_sep_mm": 2.5,
+    "polarization": 0.9802705111602943,
+    "milling": 0.0483981712974772,
+    "largest_cluster": 1.0,
+    "nn_mean": 2.6766380096475286,
+    "contacts_per_fly_minute": 0.8499999999999999,
+    "random_polarization": 0.2818012851568638
+  },
+  {
+    "n": 10,
+    "r_sep_mm": 4.0,
+    "polarization": 0.9539715536559623,
+    "milling": 0.05764072460048055,
+    "largest_cluster": 0.9983333333333334,
+    "nn_mean": 4.148217392464479,
+    "contacts_per_fly_minute": 0.05,
+    "random_polarization": 0.2818012851568638
+  },
+  {
+    "n": 10,
+    "r_sep_mm": 6.0,
+    "polarization": 0.8330859542281057,
+    "milling": 0.09253724192318866,
+    "largest_cluster": 0.9962500000000001,
+    "nn_mean": 6.046116635700067,
+    "contacts_per_fly_minute": 0.15,
+    "random_polarization": 0.2818012851568638
+  },
+  {
+    "n": 10,
+    "r_sep_mm": 10.0,
+    "polarization": 0.6078789118114704,
+    "milling": 0.1289953796576204,
+    "largest_cluster": 0.3178125,
+    "nn_mean": 10.044124967356524,
+    "contacts_per_fly_minute": 0.1,
+    "random_polarization": 0.2818012851568638
+  },
+  {
+    "n": 30,
+    "r_sep_mm": 2.5,
+    "polarization": 0.8985946014523506,
+    "milling": 0.04833140644421595,
+    "largest_cluster": 1.0,
+    "nn_mean": 2.5382506767908732,
+    "contacts_per_fly_minute": 49.83333333333333,
+    "random_polarization": 0.16130829845817357
+  },
+  {
+    "n": 30,
+    "r_sep_mm": 4.0,
+    "polarization": 0.24335986914811655,
+    "milling": 0.09971063228706688,
+    "largest_cluster": 0.9990625000000002,
+    "nn_mean": 3.640079295883576,
+    "contacts_per_fly_minute": 33.56666666666666,
+    "random_polarization": 0.16130829845817357
+  },
+  {
+    "n": 30,
+    "r_sep_mm": 6.0,
+    "polarization": 0.18401151161039403,
+    "milling": 0.089345496897234,
+    "largest_cluster": 0.9901041666666668,
+    "nn_mean": 5.070554125060637,
+    "contacts_per_fly_minute": 12.05,
+    "random_polarization": 0.16130829845817357
+  },
+  {
+    "n": 30,
+    "r_sep_mm": 10.0,
+    "polarization": 0.17184174325787654,
+    "milling": 0.0872717687912124,
+    "largest_cluster": 0.33413194444444444,
+    "nn_mean": 8.514900753895441,
+    "contacts_per_fly_minute": 2.283333333333333,
+    "random_polarization": 0.16130829845817357
+  }
+]

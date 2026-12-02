@@ -15,6 +15,12 @@ full run. (The do-nothing baseline is for the full run; 40 steps need not reach 
     caffeinate -i ../fly-self-driving/.venv/bin/python scripts/run_step3_pilot.py                       # pilot 1
     caffeinate -i ../fly-self-driving/.venv/bin/python scripts/run_step3_pilot.py --eye contrast \
         --sweep 0.01,0.004 --name step3-pilot2                                                 # pilot 2
+    caffeinate -i ../fly-self-driving/.venv/bin/python scripts/run_step3_pilot.py --eye contrast --retina \
+        --sweep 0.01,0.004 --name step3-pilot3                                                 # pilot 3 (retinotopic)
+    caffeinate -i ../fly-self-driving/.venv/bin/python scripts/run_step3_pilot.py --eye contrast --retina --signs ones \
+        --teacher couzin --sweep 0.01,0.004 --name step3-pilot4                                 # pilot 4
+    caffeinate -i ../fly-self-driving/.venv/bin/python scripts/run_step3_pilot.py --eye contrast --retina --signs ones \
+        --teacher couzin --trainable-readout --sweep 0.01,0.004 --name step3-pilot5            # pilot 5
 """
 import argparse, json, sys, time
 from pathlib import Path
@@ -24,10 +30,11 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from flocking.brain import ConnectomeDriver, build_policy
-from flocking.agents import Boids, RandomWalker
+from flocking.agents import Boids, Couzin, ParkerBoids, LocalBoids, RandomWalker
 from flocking.sim import run
 from flocking.teach import collect_demos, train, predict_sequences
 
+TEACHERS = {'boids': Boids, 'couzin': Couzin, 'parker': ParkerBoids, 'local': LocalBoids}
 KEYS = ['polarization', 'random_polarization', 'milling', 'largest_cluster', 'centre_dist', 'nn_mean', 'contacts_per_fly_minute']
 
 
@@ -51,6 +58,10 @@ def main():
     p.add_argument('--loop-seed', type=int, default=100)
     p.add_argument('--graph-mode', choices=['measured', 'shuffled'], default='measured')
     p.add_argument('--eye', choices=['raw', 'contrast'], default='raw')
+    p.add_argument('--retina', action='store_true', help='retinotopic eye map: each photoreceptor reads the pixel at its real eye column')
+    p.add_argument('--teacher', choices=['boids', 'couzin', 'parker', 'local'], default='boids', help='couzin = Couzin et al. 2002 zonal model (published), boids = our earlier Reynolds-style rules')
+    p.add_argument('--signs', choices=['random', 'ones'], default='random', help='ones: every photoreceptor excites (no random +-1)')
+    p.add_argument('--trainable-readout', action='store_true', help='learn a per-motor-neuron gain on the readout (frozen random otherwise)')
     p.add_argument('--sweep', default='', help='comma-separated learning rates to try first; overrides --lr')
     p.add_argument('--sweep-steps', type=int, default=40)
     p.add_argument('--name', default='step3-pilot', help='run folder and results file name')
@@ -60,11 +71,11 @@ def main():
     results = ROOT/'results'/f'{args.name}.json'; results.parent.mkdir(exist_ok=True)
     torch.manual_seed(123)
     t_all = time.perf_counter()
-    report = {'config': vars(args), 'label': 'TAUGHT (Boids teacher), imitation only, no DAgger'}
+    report = {'config': vars(args), 'label': f'TAUGHT ({args.teacher} teacher), imitation only, no DAgger'}
 
     # 1. demonstrations
     t = time.perf_counter()
-    Xn, Yn = collect_demos(args.episodes, args.flies, args.demo_steps, noise=args.noise)
+    Xn, Yn = collect_demos(args.episodes, args.flies, args.demo_steps, noise=args.noise, teacher_cls=TEACHERS[args.teacher])
     report['demos'] = {'pairs': int(Yn.size), 'seconds': time.perf_counter() - t, 'mb': Xn.nbytes/2**20,
                        'label_mean': float(Yn.mean()), 'label_sd': float(Yn.std()), 'label_saturated': float((np.abs(Yn) > 0.99).mean())}
     log({'stage': 'demos', **report['demos']})
@@ -72,7 +83,7 @@ def main():
     train_eps, held_eps = list(range(args.episodes - args.heldout)), list(range(args.episodes - args.heldout, args.episodes))
 
     # 2. fresh student
-    policy = build_policy(args.graph_mode, 123, eye=args.eye).to(args.device)
+    policy = build_policy(args.graph_mode, 123, eye=args.eye, retina=args.retina, uniform_signs=args.signs == 'ones', trainable_readout=args.trainable_readout).to(args.device)
     report['calibration'] = policy.calibrate_sequences(X[train_eps[0]])          # one training episode, all flies
     log({'stage': 'calibration', **report['calibration']})
 
@@ -115,7 +126,7 @@ def main():
     report['train_seconds'] = time.perf_counter() - t
     report['history'] = history
     torch.save({'model': policy.state_dict(), 'config': {**vars(args), 'model': 'connectome', 'seed': 123, 'readout': f'centred (FlockPolicy), {args.eye} eye',
-                'task': 'flocking-taught-boids', 'steps': args.steps}}, out/'checkpoint.pt')
+                'task': f'flocking-taught-{args.teacher}', 'steps': args.steps}}, out/'checkpoint.pt')
 
     # 4a. held-out match
     pred = predict_sequences(policy, X, held_eps)
@@ -125,7 +136,7 @@ def main():
 
     # 4b. closed loop: student vs. teacher vs. random, same start
     loop = {}
-    for name, cls, kw in [('student', ConnectomeDriver, {'policy': policy, 'name': 'student'}), ('boids', Boids, {}), ('random', RandomWalker, {})]:
+    for name, cls, kw in [('student', ConnectomeDriver, {'policy': policy, 'name': 'student'}), (args.teacher, TEACHERS[args.teacher], {}), ('random', RandomWalker, {})]:
         for see in (True, False):
             if name == 'random' and not see:
                 continue

@@ -1,0 +1,15 @@
+{
+  "config": {
+    "graph": "measured",
+    "steps": 400,
+    "eval_every": 100,
+    "lr_conv": 0.0005,
+    "lr_w": 0.0,
+    "warm": 16,
+    "name": "step16-fh-lowlr"
+  },
+  "evals": {
+    "0": 0.48031127706143284,
+    "100": 0.46416269776075464
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "config": {
+    "graph": "measured",
+    "align_gain": 12.0,
+    "steps": 60,
+    "rounds": 0,
+    "round_steps": 300,
+    "betas": "0.5,0.25,0.0,0.0",
+    "lr_conv": 0.003,
+    "lr_gain": 0.02,
+    "window": 8,
+    "batch": 4,
+    "warm": 16,
+    "flies": 10,
+    "demo_steps": 400,
+    "final_seeds": "100,101,102",
+    "loop_seeds": "100,101,102",
+    "loop_steps": 100,
+    "name": "step14-smoke",
+    "device": "mps"
+  },
+  "label": "HYBRID (trainable conv front-end + frozen connectome + readout gain), TAUGHT LocalBoids (ours), imitation + DAgger",
+  "rounds": [],
+  "pilot": {
+    "train_seconds": 467.84806195797864,
+    "loss_last100": 1.0870689357320467,
+    "pinned_max": 0.96875,
+    "heldout_mse": 0.9646779894828796,
+    "heldout_corr": 0.0031400320865733397,
+    "closed_loop": {
+      "runs": [
+        {
+          "polarization": 0.22200230555608869,
+          "random_polarization": 0.2818012851568638,
+          "largest_cluster": 0.36875,
+          "nn_mean": 12.453131258487701,
+          "contacts_per_fly_minute": 0.0,
+          "seed": 100
+        },
+        {
+          "polarization": 0.20877475349698216,
+          "random_polarization": 0.2818012851568638,
+          "largest_cluster": 0.21875000000000003,
+          "nn_mean": 12.159093499183655,
+          "contacts_per_fly_minute": 0.0,
+          "seed": 101
+        }
+      ],
+      "polarization_all": 0.21538852952653542,
+      "largest_cluster_all": 0.29375,
+      "bumps_all": 0.0,
+      "chance": 0.2818012851568638
+    }
+  }
+}

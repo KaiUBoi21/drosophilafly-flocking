@@ -1,0 +1,46 @@
+{
+  "config": {
+    "graph": "measured",
+    "align_gain": 12.0,
+    "lr": 0.04,
+    "window": 16,
+    "warm": 16,
+    "steps": 1200,
+    "eval_every": 300,
+    "min_corr_600": 0.2,
+    "rounds": 3,
+    "round_steps": 500,
+    "betas": "0.5,0.25,0.0",
+    "final_seeds": "100,101,102,103,104,105,106,107,108,109,110,111",
+    "loop_steps": 400,
+    "name": "step19-street",
+    "device": "mps"
+  },
+  "label": "PURE FLY BRAIN, all connectome gains trained (street recipe), TAUGHT LocalBoids (ours)",
+  "evals": {
+    "0": {
+      "corr": 0.0016535148645717293,
+      "mse": 1.0293537378311157,
+      "pred_sd": 0.6032314300537109,
+      "seconds": 96.03420533402823
+    },
+    "300": {
+      "corr": 0.052684122159163835,
+      "mse": 0.6552292704582214,
+      "pred_sd": 0.44897326827049255,
+      "seconds": 97.09940733300755,
+      "loss_last100": 0.6648057824373246,
+      "pinned_max": 0.5625
+    },
+    "600": {
+      "corr": 0.030333904401904917,
+      "mse": 0.6740592122077942,
+      "pred_sd": 0.31005746126174927,
+      "seconds": 95.98055716697127,
+      "loss_last100": 0.5928591269254685,
+      "pinned_max": 0.03125
+    }
+  },
+  "rounds": [],
+  "stopped": "held-out corr 0.03 < 0.2 at step 600"
+}

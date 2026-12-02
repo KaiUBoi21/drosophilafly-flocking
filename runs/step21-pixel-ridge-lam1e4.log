@@ -1,0 +1,7 @@
+{"stage": "lambda", "chosen": 10000.0}
+{"stage": "round0", "heldout_corr": 0.05930324799949605, "polarization_all": 0.2543594112309317, "polarization_sd": 0.09713557576610406, "largest_cluster_all": 0.2963541666666667, "bumps_all": 2.0, "chance": 0.2818012851568638}
+{"stage": "round1", "heldout_corr": 0.08803342020548408, "polarization_all": 0.2733798714277024, "polarization_sd": 0.044619355293709084, "largest_cluster_all": 0.35364583333333327, "bumps_all": 1.0, "chance": 0.2818012851568638}
+{"stage": "round2", "heldout_corr": 0.0922544002251642, "polarization_all": 0.261047860297064, "polarization_sd": 0.04672883420225021, "largest_cluster_all": 0.3145833333333333, "bumps_all": 1.0, "chance": 0.2818012851568638}
+{"stage": "round3", "heldout_corr": 0.04960442409808374, "polarization_all": 0.20176353847879605, "polarization_sd": 0.08696047700888136, "largest_cluster_all": 0.2921875, "bumps_all": 3.0, "chance": 0.2818012851568638}
+{"stage": "round4", "heldout_corr": 0.04028901652638122, "polarization_all": 0.24032061611311897, "polarization_sd": 0.11423300355762879, "largest_cluster_all": 0.28932291666666665, "bumps_all": 3.0625, "chance": 0.28180128515686376}
+{"stage": "done"}

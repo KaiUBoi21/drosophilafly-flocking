@@ -1,0 +1,65 @@
+# Paper progress track
+
+Running record of everything done for the paper. **Due: 2026-12-31.** Newest log entries go at the top of the log.
+
+All flocking results here are **TAUGHT** (the teacher sees true positions; the fly brain sees pixels only).
+
+## Goal and decisions
+
+| Date | Decision |
+|---|---|
+| 2026-11-24 | RQ1 (main): does the real wiring, beyond its degree structure, help flocking? RQ2: stability, robustness and recovery after disruption |
+| 2026-11-27 | Subgraph damage study (Vision / Brain / Trunk), 20 degree-preserving rewires, level = % intact, readout from Trunk neurons only, pilot gate polarization >= 0.43 in 2D, 428 conditions across 2D and 3D |
+| 2026-12-02 | Submit by Dec 31. 3D is to be used. To confirm: 3D alongside 2D (the Nov 27 plan), or 3D only |
+
+## Status
+
+| Item | State |
+|---|---|
+| 2D world, taught flocking with frozen connectome | Done: polarization 0.75 (3 training seeds, 12 layouts); blind 0.23; chance 0.28 |
+| One rewired graph (older, not degree-preserving, 1 seed) | Done: 0.605 |
+| 20 degree-preserving rewires | Built and verified; no flocking runs yet |
+| Random sparse graph generator | Built; not trained |
+| Sensory shuffle control | Done on one readout: intact 0.726, shuffled 0.321 |
+| Subgraph labels and damage | Not built |
+| Trunk-only readout | Not built |
+| Experiment runner, vision shock, recovery measures | Not built |
+| 3D world, vision, teacher, metrics | Not built |
+| Paper text | Not started |
+
+## 2D build plan
+
+1. Label every neuron Vision, Brain, Trunk or unassigned (unassigned are never damaged).
+2. Damage tool: target (Vision or Brain), type (rewire or silence), % intact, seed. The neurons being read are never damaged. Open: which subgraph owns a connection that crosses two (proposal: the sending neuron's).
+3. Readout from Trunk only: 708 motor neurons plus the 1,500 most active nerve-cord neurons.
+4. Experiment runner: resumable, one saved result per condition, summary table.
+5. Vision shock and recovery measures (50% of photoreceptors, 40 decisions; recovered = at least 0.9 of earlier polarization for 10 decisions). Values are initial picks.
+6. Sensory shuffle kept as a control only, off by default.
+7. Final test layouts 200-239, not used for tuning.
+8. Tests for labels, damage and measures.
+9. Pilot: real wiring, new readout. Gate: polarization >= 0.43. If it fails, use today's readout with its neurons spared and report RQ2's hypothesis as weaker.
+
+## 3D additions (proposal, not yet agreed in detail)
+
+Positions in a wrap-around box; flies steer left/right and up/down (so two readout outputs); other flies drawn above or below the horizon in the same 32x64 view; 3D collisions, teacher and polarization; recompute chance, blind and the pilot gate.
+
+## Target schedule (estimates)
+
+| Dates | Work | Checkpoint |
+|---|---|---|
+| Dec 2-7 | 2D build, pilot; start intro and methods | Dec 8: pilot gate |
+| Dec 8-16 | 2D training and main runs; build 3D | Dec 16: does real wiring flock in 3D? |
+| Dec 17-23 | 3D runs; 2D analysis and figures | Dec 23: all runs stop |
+| Dec 24-31 | Writing, group review | Dec 31: submit |
+
+Run time estimate (2026-11-27): about 250 GPU hours for 428 conditions. 3D speed is unmeasured.
+
+## Log
+
+### 2026-12-02
+- Checked whether a PC with an RX 6700 XT could run the work: likely big enough, AMD software support uncertain. Nothing run on it.
+- Estimated remaining time and drafted the schedule above.
+- Read the brain, training, world and rewiring code; wrote the build plan. Created this file. No experiments run.
+
+### Before 2026-12-02
+- Steps 1-25: see `fly-flocking/docs/` and `fly-flocking/debrief.md`. Plan slides: `fly-flocking/slides/plan-3slides-2026-11-24.md`. Spec: `experiment_spec.md`.

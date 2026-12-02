@@ -1,0 +1,25 @@
+intact 100 0.61 97s
+intact 101 0.739 194s
+intact 102 0.799 292s
+intact 103 0.533 390s
+intact 104 0.434 486s
+intact 105 0.662 583s
+intact 106 0.786 680s
+intact 107 0.934 777s
+intact 108 0.815 874s
+intact 109 0.822 971s
+intact 110 0.926 1068s
+intact 111 0.655 1164s
+{"seed": 100, "donor_seed": 101, "intact": 0.6104414477013052, "shuffled": 0.23242348385974765, "random_polarization": 0.2818012851568638} 1261s
+{"seed": 101, "donor_seed": 102, "intact": 0.7389312018640339, "shuffled": 0.4375619236379862, "random_polarization": 0.2818012851568638} 1357s
+{"seed": 102, "donor_seed": 103, "intact": 0.799407010897994, "shuffled": 0.26251724490430206, "random_polarization": 0.2818012851568638} 1454s
+{"seed": 103, "donor_seed": 104, "intact": 0.5330113773234189, "shuffled": 0.20408820931334049, "random_polarization": 0.2818012851568638} 1551s
+{"seed": 104, "donor_seed": 105, "intact": 0.43418032326735556, "shuffled": 0.35936908470466733, "random_polarization": 0.2818012851568638} 1648s
+{"seed": 105, "donor_seed": 106, "intact": 0.6621929774992168, "shuffled": 0.08674539299681783, "random_polarization": 0.2818012851568638} 1746s
+{"seed": 106, "donor_seed": 107, "intact": 0.7860502116382122, "shuffled": 0.27212587313260883, "random_polarization": 0.2818012851568638} 1843s
+{"seed": 107, "donor_seed": 108, "intact": 0.9336015237495303, "shuffled": 0.5666664699092507, "random_polarization": 0.2818012851568638} 1941s
+{"seed": 108, "donor_seed": 109, "intact": 0.8152214540168643, "shuffled": 0.41976505354978144, "random_polarization": 0.2818012851568638} 2039s
+{"seed": 109, "donor_seed": 110, "intact": 0.8220920627936721, "shuffled": 0.3166266460902989, "random_polarization": 0.2818012851568638} 2136s
+{"seed": 110, "donor_seed": 111, "intact": 0.9259321009740233, "shuffled": 0.3939811787568033, "random_polarization": 0.2818012851568638} 2234s
+{"seed": 111, "donor_seed": 100, "intact": 0.6551153289619833, "shuffled": 0.29516894300468266, "random_polarization": 0.2818012851568638} 2331s
+INTACT mean 0.726  SHUFFLED mean 0.321

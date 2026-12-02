@@ -1,0 +1,1 @@
+0 38s {'in_degree_equal': True, 'out_degree_equal': True, 'n_duplicates': 0, 'self_loops_orig': 101, 'self_loops_new': 101, 'edge_overlap_frac': 0.00589851887461494, 'slots_unchanged_frac': 2.1280593346755493e-05, 'reciprocity_orig': 0.2988661003551316, 'reciprocity_new': 0.0051579229311576325}

@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 100,
+    "polarization": 0.15103116515092552,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.359375,
+    "bumps": 11.25
+  },
+  {
+    "seed": 101,
+    "polarization": 0.1865341968368739,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.25312500000000004,
+    "bumps": 6.0
+  },
+  {
+    "seed": 102,
+    "polarization": 0.02730225448613055,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.26875,
+    "bumps": 3.75
+  },
+  {
+    "seed": 103,
+    "polarization": 0.572309990413487,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.2765625,
+    "bumps": 3.75
+  },
+  {
+    "seed": 104,
+    "polarization": 0.11690498841926455,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.2734375,
+    "bumps": 6.0
+  },
+  {
+    "seed": 105,
+    "polarization": 0.4210707866586745,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.29218750000000004,
+    "bumps": 5.25
+  },
+  {
+    "seed": 106,
+    "polarization": 0.32840929040685296,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.321875,
+    "bumps": 6.0
+  },
+  {
+    "seed": 107,
+    "polarization": 0.06973241502419114,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.334375,
+    "bumps": 7.5
+  },
+  {
+    "seed": 108,
+    "polarization": 0.10545600939076394,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.2734375,
+    "bumps": 6.0
+  },
+  {
+    "seed": 109,
+    "polarization": 0.23973128688521683,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.2390625,
+    "bumps": 3.0
+  },
+  {
+    "seed": 110,
+    "polarization": 0.26972419768571854,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.3109375,
+    "bumps": 8.25
+  },
+  {
+    "seed": 111,
+    "polarization": 0.30949118360877037,
+    "random_polarization": 0.2818012851568638,
+    "largest_cluster": 0.31875000000000003,
+    "bumps": 6.0
+  }
+]

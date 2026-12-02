@@ -1,0 +1,9 @@
+{"stage": "calibration", "raw_mean": 9.383281707187052e-08, "raw_sd": 4.211007365029218e-08, "offset_scaled": 1.1141374111175537}
+{"stage": "before", "heldout_corr": -0.001947462392714732}
+{"step": 1, "loss": 1.0798263549804688, "pinned": 0.0, "elapsed_seconds": 6.396510541962925}
+{"step": 2, "loss": 1.2866297960281372, "pinned": 0.0, "elapsed_seconds": 12.819666916970164}
+{"step": 3, "loss": 0.6804963946342468, "pinned": 0.0, "elapsed_seconds": 18.932006416958757}
+{"step": 25, "loss": 0.8403989672660828, "pinned": 0.0, "elapsed_seconds": 184.0185766669456}
+{"step": 50, "loss": 1.1891975402832031, "pinned": 0.0, "elapsed_seconds": 435.1660121669993}
+{"stage": "round0", "heldout_mse": 0.9646779894828796, "heldout_corr": 0.0031400320865733397, "polarization_all": 0.21538852952653542, "largest_cluster_all": 0.29375, "bumps_all": 0.0, "chance": 0.2818012851568638}
+{"stage": "done"}

@@ -1,3 +1,18 @@
 __pycache__/
 .DS_Store
 *.pt
+.gstack/
+# large, regenerable data
+cache/
+rewires/*.npy
+rewires/rewire_swap
+rewires/rewire_subset
+runs/subgraph/
+runs/smoke*
+results/smoke*
+results/subgraph/smoke*
+*.bak
+# held back from the public repo on 2026-12-02: name a third person; add deliberately if wanted
+research-design-DRAFT.md
+research.md
+slides/plan-3slides-2026-11-24.md

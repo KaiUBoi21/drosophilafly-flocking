@@ -1,0 +1,31 @@
+{"stage": "loaded", "from": "runs/step4-dagger/checkpoint.pt"}
+{"stage": "eval0", "corr": 0.13343295959190898, "mse": 0.3958737850189209, "pred_sd": 0.319847047328949, "seconds": 96.02185733302031}
+{"step": 25, "loss": 0.17004171013832092, "pinned": 0.0, "elapsed_seconds": 98.22152191703208}
+{"step": 50, "loss": 0.21423673629760742, "pinned": 0.0, "elapsed_seconds": 196.38656695804093}
+{"step": 75, "loss": 0.20181161165237427, "pinned": 0.0, "elapsed_seconds": 294.5413517500274}
+{"step": 100, "loss": 0.19346873462200165, "pinned": 0.0, "elapsed_seconds": 392.69930525001837}
+{"step": 125, "loss": 0.17940542101860046, "pinned": 0.0, "elapsed_seconds": 490.85258216701914}
+{"step": 150, "loss": 0.1971057951450348, "pinned": 0.0, "elapsed_seconds": 589.006053167046}
+{"stage": "eval150", "corr": 0.11240468406140153, "mse": 0.37580403685569763, "pred_sd": 0.3228380084037781, "seconds": 95.91512958297972}
+{"step": 25, "loss": 0.060525357723236084, "pinned": 0.0, "elapsed_seconds": 98.17400508298306}
+{"step": 50, "loss": 0.2868247330188751, "pinned": 0.0, "elapsed_seconds": 196.32586525002262}
+{"step": 75, "loss": 0.15520480275154114, "pinned": 0.0, "elapsed_seconds": 294.47969133302104}
+{"step": 100, "loss": 0.1343977153301239, "pinned": 0.0, "elapsed_seconds": 392.63371562497923}
+{"step": 125, "loss": 0.12263815104961395, "pinned": 0.0, "elapsed_seconds": 490.78689133300213}
+{"step": 150, "loss": 0.14147499203681946, "pinned": 0.0, "elapsed_seconds": 588.9433945409837}
+{"stage": "eval300", "corr": 0.13429038746358507, "mse": 0.3534930646419525, "pred_sd": 0.28907325863838196, "seconds": 95.91689566598507}
+{"step": 25, "loss": 0.18303906917572021, "pinned": 0.0, "elapsed_seconds": 98.1608056249679}
+{"step": 50, "loss": 0.15966647863388062, "pinned": 0.0, "elapsed_seconds": 196.30757624999387}
+{"step": 75, "loss": 0.27948135137557983, "pinned": 0.0, "elapsed_seconds": 294.4561457919772}
+{"step": 100, "loss": 0.22235199809074402, "pinned": 0.0, "elapsed_seconds": 392.61779266700614}
+{"step": 125, "loss": 0.2798008322715759, "pinned": 0.0, "elapsed_seconds": 490.78864645800786}
+{"step": 150, "loss": 0.20259158313274384, "pinned": 0.0, "elapsed_seconds": 588.9589734579786}
+{"stage": "eval450", "corr": 0.14313944940330833, "mse": 0.3519603908061981, "pred_sd": 0.2927044630050659, "seconds": 95.91722195898183}
+{"step": 25, "loss": 0.1358029991388321, "pinned": 0.0, "elapsed_seconds": 98.15807008300908}
+{"step": 50, "loss": 0.2768082022666931, "pinned": 0.0, "elapsed_seconds": 196.3065753330011}
+{"step": 75, "loss": 0.16184166073799133, "pinned": 0.0, "elapsed_seconds": 294.4628532920033}
+{"step": 100, "loss": 0.1767217218875885, "pinned": 0.0, "elapsed_seconds": 392.6140098749893}
+{"step": 125, "loss": 0.2098197638988495, "pinned": 0.0, "elapsed_seconds": 490.75867166701937}
+{"step": 150, "loss": 0.14926046133041382, "pinned": 0.0, "elapsed_seconds": 588.9115311250207}
+{"stage": "eval600", "corr": 0.1589588669460499, "mse": 0.33823296427726746, "pred_sd": 0.2590605616569519, "seconds": 95.92061037500389}
+{"stage": "pilot-end", "stopped": "held-out corr 0.16 < 0.25 at step 600", "steps": 600}
