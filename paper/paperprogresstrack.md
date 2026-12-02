@@ -61,6 +61,7 @@ Run time estimate (2026-11-27): about 250 GPU hours for 428 conditions. 3D speed
 - Corrections to the plan: unassigned neurons are 564 (not 565).
 - **Pilot (00:30-02:25, 115 min measured):** Trunk-only readout, real wiring, layouts 100-111: polarization **0.432** (gate 0.43, passes by 0.002; chance 0.28). Teacher correlation only 0.025; rounds 0.23, 0.46, 0.42, 0.20, 0.43. Treated as marginal.
 - 02:26: added a confirmation on new layouts 200-211 before using this readout (protocol amendment 1; **user to review**). New finding: the old readout's 1,500 "most active" extra neurons are 1,497 Vision neurons.
+- **Confirmation (layouts 200-211, 03:05): PASS.** Trunk readout intact 0.580 vs blind 0.323; paired difference +0.257 (se 0.048), higher on 12 of 12. The damage study uses the Trunk readout. Teacher correlation is still near zero, so how it flocks needs a closer look. First degree-preserving rewire training started 03:05.
 - GitHub: pushed under the user's name; three notes naming another person held back.
 
 ### 2026-12-02

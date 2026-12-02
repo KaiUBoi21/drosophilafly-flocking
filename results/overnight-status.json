@@ -12,10 +12,27 @@
   },
   {
    "name": "pilot-trunk-real-s2__blind",
+   "state": "done",
+   "note": "polarization 0.323, finished 02:46",
+   "minutes": 19.5
+  },
+  {
+   "name": "pilot-trunk-real-s2__intact",
+   "state": "done",
+   "note": "polarization 0.580, finished 03:05",
+   "minutes": 19.5
+  },
+  {
+   "name": "Trunk readout confirmation (layouts 200-211)",
+   "state": "PASS",
+   "note": "intact 0.580, blind 0.323"
+  },
+  {
+   "name": "trunk-rewire_00-s2",
    "state": "running",
-   "note": "started 02:26, estimate 20 min"
+   "note": "started 03:05, estimate 121 min"
   }
  ],
- "now": "running pilot-trunk-real-s2__blind (started 02:26)",
+ "now": "running trunk-rewire_00-s2 (started 03:05)",
  "last_line": ""
 }
