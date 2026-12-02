@@ -1,1 +1,36 @@
 {"stage": "neurons", "n": 2208, "sd_motor_mean": 1.866947517460855e-07, "sd_top": 1.5030836686371169e-05, "sd_at_cut": 7.884907412733544e-07, "t": 99}
+{"stage": "features", "t": 1062}
+{"stage": "round0", "layout": 100, "polarization": 0.135, "t": 1203}
+{"stage": "round0", "layout": 101, "polarization": 0.349, "t": 1300}
+{"stage": "round0", "layout": 102, "polarization": 0.196, "t": 1396}
+{"stage": "round0-done", "polarization": 0.22669613427327326, "corr": 0.08479110297793419, "t": 1396}
+{"stage": "collected", "round": 1, "t": 2213}
+{"stage": "round1", "layout": 100, "polarization": 0.363, "t": 2358}
+{"stage": "round1", "layout": 101, "polarization": 0.483, "t": 2455}
+{"stage": "round1", "layout": 102, "polarization": 0.535, "t": 2553}
+{"stage": "round1-done", "polarization": 0.4602823108434677, "corr": 0.06880699265718862, "t": 2553}
+{"stage": "collected", "round": 2, "t": 3378}
+{"stage": "round2", "layout": 100, "polarization": 0.445, "t": 3524}
+{"stage": "round2", "layout": 101, "polarization": 0.522, "t": 3621}
+{"stage": "round2", "layout": 102, "polarization": 0.291, "t": 3719}
+{"stage": "round2-done", "polarization": 0.4193747570582976, "corr": 0.06634567798422766, "t": 3719}
+{"stage": "collected", "round": 3, "t": 4543}
+{"stage": "round3", "layout": 100, "polarization": 0.17, "t": 4688}
+{"stage": "round3", "layout": 101, "polarization": 0.278, "t": 4785}
+{"stage": "round3", "layout": 102, "polarization": 0.161, "t": 4881}
+{"stage": "round3-done", "polarization": 0.20319882960272176, "corr": 0.028860216806814696, "t": 4881}
+{"stage": "collected", "round": 4, "t": 5700}
+{"stage": "round4", "layout": 100, "polarization": 0.38, "t": 5847}
+{"stage": "round4", "layout": 101, "polarization": 0.37, "t": 5944}
+{"stage": "round4", "layout": 102, "polarization": 0.55, "t": 6040}
+{"stage": "round4", "layout": 103, "polarization": 0.616, "t": 6136}
+{"stage": "round4", "layout": 104, "polarization": 0.349, "t": 6233}
+{"stage": "round4", "layout": 105, "polarization": 0.517, "t": 6329}
+{"stage": "round4", "layout": 106, "polarization": 0.245, "t": 6425}
+{"stage": "round4", "layout": 107, "polarization": 0.307, "t": 6522}
+{"stage": "round4", "layout": 108, "polarization": 0.326, "t": 6618}
+{"stage": "round4", "layout": 109, "polarization": 0.323, "t": 6714}
+{"stage": "round4", "layout": 110, "polarization": 0.685, "t": 6811}
+{"stage": "round4", "layout": 111, "polarization": 0.516, "t": 6907}
+{"stage": "round4-done", "polarization": 0.4320336777842992, "corr": 0.025479181406001652, "t": 6908}
+{"stage": "done", "t": 6908}

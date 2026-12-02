@@ -2,10 +2,20 @@
  "jobs": [
   {
    "name": "pilot-trunk-real-s2",
+   "state": "done",
+   "note": "polarization 0.432, finished 02:25"
+  },
+  {
+   "name": "pilot gate (layouts 100-111)",
+   "state": "PASS, marginal",
+   "note": "0.432 vs 0.43; teacher correlation 0.025, so confirming on new layouts (protocol amendment 1)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__blind",
    "state": "running",
-   "note": "started about 00:30"
+   "note": "started 02:26, estimate 20 min"
   }
  ],
- "now": "pilot: training the real wiring with the Trunk-only readout",
- "last_line": "{\"stage\": \"neurons\", \"n\": 2208, \"sd_motor_mean\": 1.866947517460855e-07, \"sd_top\": 1.5030836686371169e-05, \"sd_at_cut\": 7.884907412733544e-07, \"t\": 99}"
+ "now": "running pilot-trunk-real-s2__blind (started 02:26)",
+ "last_line": ""
 }

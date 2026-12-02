@@ -21,9 +21,9 @@ All flocking results here are **TAUGHT** (the teacher sees true positions; the f
 | 20 degree-preserving rewires | Built and verified; no flocking runs yet |
 | Random sparse graph generator | Built; not trained |
 | Sensory shuffle control | Done on one readout: intact 0.726, shuffled 0.321 |
-| Subgraph labels and damage | Not built |
-| Trunk-only readout | Not built |
-| Experiment runner, vision shock, recovery measures | Not built |
+| Subgraph labels and damage | Built and tested (2026-12-02) |
+| Trunk-only readout | Built; pilot marginal (0.432), teacher correlation 0.025 |
+| Experiment runner, vision shock, recovery measures | Built; overnight runs in progress |
 | 3D world, vision, teacher, metrics | Not built |
 | Paper text | Not started |
 
@@ -55,6 +55,13 @@ Positions in a wrap-around box; flies steer left/right and up/down (so two reado
 Run time estimate (2026-11-27): about 250 GPU hours for 428 conditions. 3D speed is unmeasured.
 
 ## Log
+
+### 2026-12-02, overnight (00:25 onward)
+- Built region labels, damage tool (connection owned by the SENDING neuron), Trunk-only readout, scorer, job queue, progress views (`PROGRESS.md`, `progress.html`). Details: `../docs/step26-subgraph-tools.md`. 2D protocol written before comparison layouts were used: `protocol-2D.md`.
+- Corrections to the plan: unassigned neurons are 564 (not 565).
+- **Pilot (00:30-02:25, 115 min measured):** Trunk-only readout, real wiring, layouts 100-111: polarization **0.432** (gate 0.43, passes by 0.002; chance 0.28). Teacher correlation only 0.025; rounds 0.23, 0.46, 0.42, 0.20, 0.43. Treated as marginal.
+- 02:26: added a confirmation on new layouts 200-211 before using this readout (protocol amendment 1; **user to review**). New finding: the old readout's 1,500 "most active" extra neurons are 1,497 Vision neurons.
+- GitHub: pushed under the user's name; three notes naming another person held back.
 
 ### 2026-12-02
 - Checked whether a PC with an RX 6700 XT could run the work: likely big enough, AMD software support uncertain. Nothing run on it.

@@ -60,7 +60,7 @@ def job(name, est, args, done_file):
 
 
 def main():
-    j = {'name': PILOT, 'state': 'running', 'note': 'started about 00:30'}; state['jobs'].append(j); t0 = time.time()
+    j = {'name': PILOT, 'state': 'running', 'note': 'started 00:30'}; state['jobs'].append(j); t0 = time.time()
     res = ROOT/'results'/f'{PILOT}.json'
     while subprocess.run(['pgrep', '-f', f'train_trunk.py.*--name {PILOT}'], capture_output=True).returncode == 0:
         state['now'] = 'pilot: training the real wiring with the Trunk-only readout'; tick(ROOT/'runs'/f'{PILOT}.log'); time.sleep(45)
@@ -73,36 +73,46 @@ def main():
             state['now'] = 'STOPPED: the pilot did not complete'; tick(); return
         d = read(res)
     else:
-        j['state'] = 'done'; j['note'] = f"polarization {d['final_polarization']:.3f}, finished {clock()}"
-    passed = d['final_polarization'] >= GATE
-    readout = PILOT if passed else 'step23-real-s3'
-    state['jobs'].append({'name': 'pilot gate', 'state': 'PASS' if passed else 'FAIL', 'note': f"{d['final_polarization']:.3f} vs {GATE}; damage runs use readout {readout}"})
-    print(clock(), 'GATE', 'PASS' if passed else 'FAIL', d['final_polarization'], flush=True); tick()
+        j['state'] = 'done'; j['note'] = f"polarization {d['final_polarization']:.3f}, finished 02:25"
+    state['jobs'].append({'name': 'pilot gate (layouts 100-111)', 'state': 'PASS, marginal', 'note': f"{d['final_polarization']:.3f} vs {GATE}; teacher correlation 0.025, so confirming on new layouts (protocol amendment 1)"})
     est = {'cond': 20.0}
 
-    def cond(suffix, extra, graph='measured', ro=None):
-        ro = ro or readout; tag = f'{ro}__{suffix}'; f = ROOT/'results'/'subgraph'/f'{tag}.json'; t = time.time()
+    def cond(suffix, extra, ro, graph='measured'):
+        tag = f'{ro}__{suffix}'; f = ROOT/'results'/'subgraph'/f'{tag}.json'; t = time.time()
         have = len((read(f) or {}).get('runs', []))
         ok = job(tag, est['cond']*(12 - have)/12, ['scripts/run_condition.py', '--tag', tag, '--readout', ro, '--graph', graph] + extra, f)
         if ok and have == 0 and time.time() - t > 60:
             est['cond'] = (time.time() - t)/60*1.08
+        return read(f)
 
-    def dmg(target, kind, intact):
-        cond(f'{target}-{kind}-{int(intact*100)}', ['--target', target, '--kind', kind, '--intact', str(intact)])
+    def dmg(ro, target, kind, intact, graph='measured'):
+        cond(f'{target}-{kind}-{int(intact*100)}', ['--target', target, '--kind', kind, '--intact', str(intact)], ro, graph)
 
-    cond('blind', ['--blind']); cond('intact', [])
-    if passed:
-        name = 'trunk-rewire_00-s2'
-        pm = read(ROOT/'runs'/'pilot-minutes.json')
-        mins = (pm or {}).get('minutes', 115)
-        if job(name, mins*1.05, ['scripts/train_trunk.py', '--graph', 'rewire_00', '--seed', '2', '--name', name], ROOT/'results'/f'{name}.json'):
-            cond('intact', [], graph='rewire_00', ro=name)
-    dmg('vision', 'silence', 0.5); dmg('vision', 'rewire', 0.0); dmg('brain', 'silence', 0.0); dmg('brain', 'rewire', 0.0)
-    cond('shock', ['--shock'])
-    dmg('vision', 'rewire', 0.5); dmg('vision', 'silence', 0.75); dmg('brain', 'silence', 0.5); dmg('vision', 'silence', 0.25); dmg('brain', 'rewire', 0.5)
-    if passed:
-        cond('blind', ['--blind'], graph='rewire_00', ro='trunk-rewire_00-s2'); cond('shock', ['--shock'], graph='rewire_00', ro='trunk-rewire_00-s2')
-    dmg('vision', 'rewire', 0.75); dmg('vision', 'rewire', 0.25); dmg('brain', 'silence', 0.75); dmg('brain', 'rewire', 0.75)
+    b = cond('blind', ['--blind'], PILOT); i = cond('intact', [], PILOT)
+    confirmed = bool(b and i and b.get('complete') and i.get('complete') and i['polarization'] >= GATE and i['polarization'] - b['polarization'] >= 0.20)
+    state['jobs'].append({'name': 'Trunk readout confirmation (layouts 200-211)', 'state': 'PASS' if confirmed else 'FAIL',
+                          'note': f"intact {i['polarization']:.3f}, blind {b['polarization']:.3f}" if b and i else 'missing'})
+    print(clock(), 'CONFIRM', 'PASS' if confirmed else 'FAIL', state['jobs'][-1]['note'], flush=True); tick()
+
+    def train(name, select, graph):
+        return job(name, 121, ['scripts/train_trunk.py', '--graph', graph, '--seed', '2', '--select', select, '--name', name], ROOT/'results'/f'{name}.json')
+
+    if confirmed:
+        ro = PILOT; rname = 'trunk-rewire_00-s2'
+        if train(rname, 'trunk', 'rewire_00'):
+            cond('intact', [], rname, 'rewire_00')
+    else:
+        ro = 'step23-real-s3'; rname = 'oldrecipe-rewire_00-s2'
+        cond('intact', [], ro)
+        if train(rname, 'all', 'rewire_00'):
+            cond('intact', [], rname, 'rewire_00')
+        cond('blind', ['--blind'], ro)
+    dmg(ro, 'vision', 'silence', 0.5); dmg(ro, 'brain', 'silence', 0.0); dmg(ro, 'vision', 'rewire', 0.0); dmg(ro, 'brain', 'rewire', 0.0)
+    cond('shock', ['--shock'], ro)
+    dmg(ro, 'vision', 'rewire', 0.5); dmg(ro, 'brain', 'silence', 0.5); dmg(ro, 'brain', 'rewire', 0.5); dmg(ro, 'vision', 'silence', 0.75)
+    dmg(ro, 'vision', 'silence', 0.25); dmg(ro, 'vision', 'rewire', 0.75); dmg(ro, 'vision', 'rewire', 0.25); dmg(ro, 'brain', 'silence', 0.75)
+    cond('shock', ['--shock'], rname, 'rewire_00')
+    dmg(ro, 'brain', 'rewire', 0.75); dmg(ro, 'brain', 'silence', 0.25); dmg(ro, 'brain', 'rewire', 0.25)
     state['now'] = f'queue finished {clock()}'; tick()
     print('QUEUE FINISHED', clock(), flush=True)
 

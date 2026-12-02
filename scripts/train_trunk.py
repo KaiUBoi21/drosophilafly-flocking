@@ -13,7 +13,7 @@ from flocking.teach import collect_demos, collect_dagger_stateless
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--graph', default='measured'); ap.add_argument('--seed', type=int, default=2); ap.add_argument('--name', required=True)
-ap.add_argument('--layouts', default='100-111'); ap.add_argument('--smoke', action='store_true'); ap.add_argument('--device', default='mps')
+ap.add_argument('--layouts', default='100-111'); ap.add_argument('--select', default='trunk', choices=['trunk', 'all']); ap.add_argument('--smoke', action='store_true'); ap.add_argument('--device', default='mps')
 a = ap.parse_args()
 S5.LABEL_WEIGHT = 30.0; LAM = 100.0; BETAS = [0.5, 0.25, 0.0, 0.0]; K = DELAYS; SETTLE = S5.SETTLE
 n_groups, steps, loop_steps, flies, collect_eps = 10, 400, 400, 10, 4
@@ -32,7 +32,7 @@ def log(**x):
 Teacher = functools.partial(LocalBoids, align_gain=12.0)
 policy, _ = make_policy(a.graph, a.device); feats = S5.Features(policy, a.device)
 done = json.loads(results.read_text()) if results.exists() else None
-report = done or {'name': a.name, 'label': 'TAUGHT (LocalBoids gain 12), imitation + DAgger; frozen connectome, Trunk-only weighted ridge readout',
+report = done or {'name': a.name, 'label': f'TAUGHT (LocalBoids gain 12), imitation + DAgger; frozen connectome, weighted ridge readout, neurons read: {a.select}', 'select': a.select,
                   'graph': a.graph, 'dagger_seed': a.seed, 'lambda': LAM, 'label_weight': 30.0, 'layouts': layouts, 'rounds': []}
 if report.get('complete'):
     log(stage='already complete'); raise SystemExit
@@ -41,8 +41,12 @@ Xn, Yn = collect_demos(n_groups, flies, steps, noise=0.15, teacher_cls=Teacher, 
 held = [n_groups - 2, n_groups - 1]; train_eps = list(range(n_groups - 2))
 if start_round == 0:
     X = torch.as_tensor(Xn, device=a.device)
-    sd = feats.run_episodes(X[:1], stats=True); ids_np = trunk_ids(policy, sd); ids = torch.as_tensor(ids_np, device=a.device)
-    motor = policy.motor_ids.cpu().numpy()
+    sd = feats.run_episodes(X[:1], stats=True); motor = policy.motor_ids.cpu().numpy()
+    if a.select == 'trunk':
+        ids_np = trunk_ids(policy, sd)
+    else:                       # old (step 23) selection: motor + the 1500 most active neurons anywhere
+        order = np.argsort(-sd); ids_np = np.concatenate([motor, order[~np.isin(order, motor)][:1500]])
+    ids = torch.as_tensor(ids_np, device=a.device)
     log(stage='neurons', n=len(ids_np), sd_motor_mean=float(sd[motor].mean()), sd_top=float(sd[ids_np[len(motor)]]), sd_at_cut=float(sd[ids_np[-1]]))
     F = feats.run_episodes(X, ids); Y = Yn; del X
     np.save(cache/'ids.npy', ids_np); log(stage='features')

@@ -51,7 +51,7 @@ def curves(series, title, xlab, shade=None):
 
 def main():
     status = load(ROOT/'results'/'overnight-status.json') or {}
-    trains = [t for t in (load(p) for p in sorted(glob.glob(str(ROOT/'results'/'*trunk*.json')))) if t and not t['name'].startswith('smoke')]
+    trains = [t for t in (load(p) for p in sorted(glob.glob(str(ROOT/'results'/'*trunk*.json')) + glob.glob(str(ROOT/'results'/'oldrecipe*.json')))) if t and not t['name'].startswith('smoke')]
     conds = [c for c in (load(p) for p in sorted(glob.glob(str(ROOT/'results'/'subgraph'/'*.json')))) if c and c.get('runs') and not c['tag'].startswith('smoke')]
     figs = []
 
