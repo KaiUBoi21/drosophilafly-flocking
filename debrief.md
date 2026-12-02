@@ -1,6 +1,6 @@
 # Fly-flocking project debrief
 
-**Last updated 2026-11-01 05:10 (after steps 6-23; nothing running).** Current standing: the first section below. Written for a person or AI picking the project up cold. Rules and layout live in `../CLAUDE.md`; the overview in `README.md`; each experiment has its own write-up in `docs/`.
+**Last updated 2026-12-02 (after step 26; nothing running).** Newest work: the Step 26 section near the end and `paper/MORNING-REPORT.md`. The section below dates from 2026-11-01. Written for a person or AI picking the project up cold. Rules and layout live in `../CLAUDE.md`; the overview in `README.md`; each experiment has its own write-up in `docs/`.
 
 
 ## Current standing (2026-11-01, merged from the former notes.md)
@@ -141,3 +141,19 @@ Research design changed (see `slides/plan-3slides-2026-11-24.md`): RQ1 main (doe
 
 ## Step 25: sensory shuffle (2026-11-24, nothing running)
 Readout step23-real-s3, layouts 100-111: intact 0.726, each fly shown another group's panorama 0.321 (chance 0.28, blind 0.233); lower on 12 of 12 layouts. One readout, development layouts, intact mean differs from earlier 0.706 (unexplained, likely GPU nondeterminism). Random sparse reservoir: generator built (`flocking/rewire.py`), readout not trained. Next: freeze protocol, generate layouts 200-239, RQ1 runs (real 3 seeds + 20 rewires). `docs/step25-sensory-shuffle.md`.
+
+
+## Step 26: subgraph tools and first 2D runs (2026-12-02)
+All TAUGHT, 2D, paper due 2026-12-31 (log: `paper/paperprogresstrack.md`).
+
+| Run | Layouts | Polarization |
+|---|---|---|
+| Trunk-only readout, real wiring (pilot, gate 0.43) | 100-111 | 0.432 (corr 0.025) |
+| same, confirmation: intact / blind | 200-211 | 0.580 / 0.323 |
+| Trunk-only readout, rewire_00 | 100-111 | 0.681 (corr 0.42) |
+| same: intact / blind | 200-211 | 0.705 / 0.323 |
+| Damage on real wiring (6 conditions, incl. vision/brain silence 75% intact) | 200-211 | 0.19-0.33, all at or below blind; shock 0.554; table in `paper/MORNING-REPORT.md` |
+
+**Know:** tools work end to end; training about 115 min, scoring 19.5 min per condition. Whole-graph rewiring raises Vision input to the read Trunk neurons from 0.15% to 44%, so real-vs-rewired with this readout is confounded. Full rewiring damage drives the readout to full lock. Vision shock too weak/early.
+**Don't know:** how the real-wiring Trunk readout flocks with near-zero teacher correlation; whether region-kept rewires differ from real.
+**Next:** user decides the rewire definition (prototype `scripts/make_block_rewire.py`), whether to recalibrate signals after damage, and 2D+3D vs 3D only; review protocol amendment 1; then build 3D.

@@ -110,10 +110,12 @@ def main():
         cond('blind', ['--blind'], ro)
     dmg(ro, 'vision', 'silence', 0.5); dmg(ro, 'brain', 'silence', 0.0); dmg(ro, 'vision', 'rewire', 0.0); dmg(ro, 'brain', 'rewire', 0.0)
     cond('shock', ['--shock'], ro)
-    dmg(ro, 'vision', 'rewire', 0.5); dmg(ro, 'brain', 'silence', 0.5); dmg(ro, 'brain', 'rewire', 0.5); dmg(ro, 'vision', 'silence', 0.75)
-    dmg(ro, 'vision', 'silence', 0.25); dmg(ro, 'vision', 'rewire', 0.75); dmg(ro, 'vision', 'rewire', 0.25); dmg(ro, 'brain', 'silence', 0.75)
+    # Reordered 07:01: 0% and vision-silence-50 all fell to blind level or below, so the 75% levels go first.
+    dmg(ro, 'vision', 'silence', 0.75); dmg(ro, 'brain', 'silence', 0.75); dmg(ro, 'vision', 'rewire', 0.75); dmg(ro, 'brain', 'rewire', 0.75)
+    dmg(ro, 'vision', 'rewire', 0.5); dmg(ro, 'brain', 'silence', 0.5); dmg(ro, 'brain', 'rewire', 0.5)
+    dmg(ro, 'vision', 'silence', 0.25); dmg(ro, 'vision', 'rewire', 0.25)
     cond('shock', ['--shock'], rname, 'rewire_00')
-    dmg(ro, 'brain', 'rewire', 0.75); dmg(ro, 'brain', 'silence', 0.25); dmg(ro, 'brain', 'rewire', 0.25)
+    dmg(ro, 'brain', 'silence', 0.25); dmg(ro, 'brain', 'rewire', 0.25)
     state['now'] = f'queue finished {clock()}'; tick()
     print('QUEUE FINISHED', clock(), flush=True)
 

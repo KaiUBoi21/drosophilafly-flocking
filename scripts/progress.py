@@ -3,6 +3,8 @@ import csv, glob, html, json, re, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; P = ROOT/'paper'; (P/'figures').mkdir(parents=True, exist_ok=True); (P/'data').mkdir(exist_ok=True)
 GATE, CHANCE = 0.43, 0.282
+CARE = ('Read with care: (1) real vs rewired is confounded, because rewiring the whole graph wires the eyes straight to the neurons being read; '
+        '(2) R below 0 means worse than the blind control, which simply keeps the starting headings; (3) one rewired graph, one training seed.')
 
 
 def load(p):
@@ -97,7 +99,7 @@ def main():
     tr = ['| Training run | Round | Layouts | Polarization | Held-out corr |', '|---|---|---|---|---|'] + [f"| {t['name']} | {e['tag']} | {len(e['runs'])} | {e['polarization']:.3f} | {e['heldout_corr']:.2f} |" for t in trains for e in t['rounds']]
     live = status.get('last_line', '')
     md = [f'# Project progress', '', f'Updated {now}. Deadline: paper 2026-12-31. All flocking results are **TAUGHT**.', '',
-          f"**Now:** {status.get('now', 'pilot training')}", '', f'Latest output: `{live}`' if live else '', '', '## Overnight jobs', *jt, '',
+          f"**Now:** {status.get('now', 'pilot training')}", '', f'> {CARE}', '', f'Latest output: `{live}`' if live else '', '', '## Overnight jobs', *jt, '',
           '## Training', *tr, '', '## Damage conditions (2D, layouts 200-211)', *(table if conds else ['None yet.']), '',
           '## Graphs', *[f'![{n}](figures/{n}.svg)\n\n{c}\n' for n, c in figs], '', 'Raw numbers: `data/conditions.csv`, `data/training.csv`. Plan and log: `paperprogresstrack.md`.']
     (P/'PROGRESS.md').write_text('\n'.join(md))
@@ -109,6 +111,7 @@ def main():
 <style>body{{font-family:sans-serif;max-width:900px;margin:20px auto;padding:0 16px;color:#111;background:#fff}}table{{border-collapse:collapse;width:100%;font-size:13px}}td,th{{border:1px solid #ccc;padding:4px 8px;text-align:left}}figure{{margin:20px 0}}</style>
 <h1>Fly flocking: project progress</h1><p>Updated {now} (this page reloads every minute). Paper due 2026-12-31. All flocking results are <b>TAUGHT</b>.</p>
 <p><b>Now:</b> {esc(status.get('now', 'pilot training'))}<br><code>{esc(live)}</code></p>
+<p><i>{esc(CARE)}</i></p>
 <h2>Overnight jobs</h2>{htable(jt)}<h2>Training</h2>{htable(tr)}<h2>Damage conditions (2D)</h2>{htable(table) if conds else '<p>None yet.</p>'}
 <h2>Graphs</h2>{''.join(f'<figure>{(P/"figures"/(n+".svg")).read_text()}<figcaption>{esc(c)}</figcaption></figure>' for n, c in figs)}'''
     (P/'progress.html').write_text(body)

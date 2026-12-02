@@ -241,3 +241,6 @@ RQ1 null built and verified: 20 directed degree-preserving double-edge-swap rewi
 
 ## Step 25: sensory-shuffle control (2026-11-24)
 Real-wiring readout, intact 0.726 vs wrong-group panoramas 0.321 (chance 0.28, blind 0.23), lower on all 12 layouts; one readout, dev layouts only. See [docs/step25-sensory-shuffle.md](docs/step25-sensory-shuffle.md).
+
+## Step 26: subgraph damage tools and first 2D runs (2026-12-02)
+Region labels, damage tool, nerve-cord-only readout and job queue. Readout confirmed (0.58 vs blind 0.32); heavy damage collapses flocking; the first rewired-graph comparison is confounded. See [docs/step26-subgraph-tools.md](docs/step26-subgraph-tools.md) and [paper/MORNING-REPORT.md](paper/MORNING-REPORT.md).

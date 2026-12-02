@@ -13,14 +13,12 @@
   {
    "name": "pilot-trunk-real-s2__blind",
    "state": "done",
-   "note": "polarization 0.323, finished 02:46",
-   "minutes": 19.5
+   "note": "polarization 0.323 (finished earlier)"
   },
   {
    "name": "pilot-trunk-real-s2__intact",
    "state": "done",
-   "note": "polarization 0.580, finished 03:05",
-   "minutes": 19.5
+   "note": "polarization 0.580 (finished earlier)"
   },
   {
    "name": "Trunk readout confirmation (layouts 200-211)",
@@ -29,10 +27,108 @@
   },
   {
    "name": "trunk-rewire_00-s2",
-   "state": "running",
-   "note": "started 03:05, estimate 121 min"
+   "state": "done",
+   "note": "polarization 0.681 (finished earlier)"
+  },
+  {
+   "name": "trunk-rewire_00-s2__intact",
+   "state": "done",
+   "note": "polarization 0.705 (finished earlier)"
+  },
+  {
+   "name": "trunk-rewire_00-s2__blind",
+   "state": "done",
+   "note": "polarization 0.323 (finished earlier)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__vision-silence-50",
+   "state": "done",
+   "note": "polarization 0.231 (finished earlier)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-silence-0",
+   "state": "done",
+   "note": "polarization 0.214 (finished earlier)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__vision-rewire-0",
+   "state": "done",
+   "note": "polarization 0.189 (finished earlier)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-rewire-0",
+   "state": "done",
+   "note": "polarization 0.330 (finished earlier)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__shock",
+   "state": "done",
+   "note": "polarization 0.554, finished 07:20",
+   "minutes": 19.5
+  },
+  {
+   "name": "pilot-trunk-real-s2__vision-silence-75",
+   "state": "done",
+   "note": "polarization 0.280, finished 07:40",
+   "minutes": 19.5
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-silence-75",
+   "state": "done",
+   "note": "polarization 0.244, finished 07:59",
+   "minutes": 19.5
+  },
+  {
+   "name": "pilot-trunk-real-s2__vision-rewire-75",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-rewire-75",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__vision-rewire-50",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-silence-50",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-rewire-50",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__vision-silence-25",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__vision-rewire-25",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "trunk-rewire_00-s2__shock",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-silence-25",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
+  },
+  {
+   "name": "pilot-trunk-real-s2__brain-rewire-25",
+   "state": "skipped",
+   "note": "would not finish by 08:05 (estimate 21 min at 07:59)"
   }
  ],
- "now": "running trunk-rewire_00-s2 (started 03:05)",
+ "now": "all computing stopped 07:59",
  "last_line": ""
 }

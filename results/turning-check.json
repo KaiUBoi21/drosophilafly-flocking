@@ -1,0 +1,79 @@
+{
+ "pilot-trunk-real-s2__blind": {
+  "layouts": 12,
+  "mean_abs_turn": 0.00576024129986763,
+  "mean_signed_turn": -0.00576024129986763,
+  "spread_across_flies": 6.224808402066628e-08,
+  "share_at_full_lock": 0.0
+ },
+ "pilot-trunk-real-s2__brain-rewire-0": {
+  "layouts": 12,
+  "mean_abs_turn": 0.3136832118034363,
+  "mean_signed_turn": -0.3136832118034363,
+  "spread_across_flies": 0.0004585585556924343,
+  "share_at_full_lock": 0.9966583124477861
+ },
+ "pilot-trunk-real-s2__brain-silence-0": {
+  "layouts": 12,
+  "mean_abs_turn": 0.07890976220369339,
+  "mean_signed_turn": -0.06480904668569565,
+  "spread_across_flies": 0.07058330625295639,
+  "share_at_full_lock": 0.03713450292397661
+ },
+ "pilot-trunk-real-s2__brain-silence-75": {
+  "layouts": 12,
+  "mean_abs_turn": 0.25231045484542847,
+  "mean_signed_turn": 0.2518864572048187,
+  "spread_across_flies": 0.0703757256269455,
+  "share_at_full_lock": 0.5885547201336675
+ },
+ "pilot-trunk-real-s2__intact": {
+  "layouts": 12,
+  "mean_abs_turn": 0.0289434976875782,
+  "mean_signed_turn": -0.00021900433057453483,
+  "spread_across_flies": 0.04068905860185623,
+  "share_at_full_lock": 0.009210526315789473
+ },
+ "pilot-trunk-real-s2__shock": {
+  "layouts": 12,
+  "mean_abs_turn": 0.029862232506275177,
+  "mean_signed_turn": -0.0013850561808794737,
+  "spread_across_flies": 0.041858211159706116,
+  "share_at_full_lock": 0.010004177109440267
+ },
+ "pilot-trunk-real-s2__vision-rewire-0": {
+  "layouts": 12,
+  "mean_abs_turn": 0.3117218017578125,
+  "mean_signed_turn": -0.23624035716056824,
+  "spread_across_flies": 0.15641552209854126,
+  "share_at_full_lock": 0.9851294903926483
+ },
+ "pilot-trunk-real-s2__vision-silence-50": {
+  "layouts": 12,
+  "mean_abs_turn": 0.021774154156446457,
+  "mean_signed_turn": 0.0045926859602332115,
+  "spread_across_flies": 0.030262066051363945,
+  "share_at_full_lock": 0.002631578947368421
+ },
+ "pilot-trunk-real-s2__vision-silence-75": {
+  "layouts": 12,
+  "mean_abs_turn": 0.08035998046398163,
+  "mean_signed_turn": 0.07405499368906021,
+  "spread_across_flies": 0.06712058186531067,
+  "share_at_full_lock": 0.06599832915622389
+ },
+ "trunk-rewire_00-s2__blind": {
+  "layouts": 12,
+  "mean_abs_turn": 0.03306771442294121,
+  "mean_signed_turn": -0.03306771442294121,
+  "spread_across_flies": 3.245428459308641e-08,
+  "share_at_full_lock": 0.0
+ },
+ "trunk-rewire_00-s2__intact": {
+  "layouts": 12,
+  "mean_abs_turn": 0.04414137080311775,
+  "mean_signed_turn": 0.0003620505740400404,
+  "spread_across_flies": 0.0597994364798069,
+  "share_at_full_lock": 0.022389306599832917
+ }
+}

@@ -7,7 +7,7 @@ cache/
 rewires/*.npy
 rewires/rewire_swap
 rewires/rewire_subset
-runs/subgraph/
+runs/subgraph/smoke*
 runs/smoke*
 results/smoke*
 results/subgraph/smoke*

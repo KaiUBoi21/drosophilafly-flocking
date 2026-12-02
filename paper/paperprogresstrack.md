@@ -10,6 +10,7 @@ All flocking results here are **TAUGHT** (the teacher sees true positions; the f
 |---|---|
 | 2026-11-24 | RQ1 (main): does the real wiring, beyond its degree structure, help flocking? RQ2: stability, robustness and recovery after disruption |
 | 2026-11-27 | Subgraph damage study (Vision / Brain / Trunk), 20 degree-preserving rewires, level = % intact, readout from Trunk neurons only, pilot gate polarization >= 0.43 in 2D, 428 conditions across 2D and 3D |
+| 2026-12-02 | Damage rule: a connection belongs to the sending neuron's region |
 | 2026-12-02 | Submit by Dec 31. 3D is to be used. To confirm: 3D alongside 2D (the Nov 27 plan), or 3D only |
 
 ## Status
@@ -22,15 +23,17 @@ All flocking results here are **TAUGHT** (the teacher sees true positions; the f
 | Random sparse graph generator | Built; not trained |
 | Sensory shuffle control | Done on one readout: intact 0.726, shuffled 0.321 |
 | Subgraph labels and damage | Built and tested (2026-12-02) |
-| Trunk-only readout | Built; pilot marginal (0.432), teacher correlation 0.025 |
-| Experiment runner, vision shock, recovery measures | Built; overnight runs in progress |
+| Trunk-only readout | Pilot marginal (0.432); confirmed 0.580 vs blind 0.323; teacher correlation near zero, unexplained |
+| First degree-preserving rewire, Trunk readout | Done: 0.705 vs real 0.580, but confounded (rewiring wires eyes to the read neurons) |
+| Damage conditions (real wiring) | 6 run, all at or below blind; 9 not run |
+| Vision shock and recovery measures | Run once; shock too weak/early to be informative |
 | 3D world, vision, teacher, metrics | Not built |
 | Paper text | Not started |
 
 ## 2D build plan
 
 1. Label every neuron Vision, Brain, Trunk or unassigned (unassigned are never damaged).
-2. Damage tool: target (Vision or Brain), type (rewire or silence), % intact, seed. The neurons being read are never damaged. Open: which subgraph owns a connection that crosses two (proposal: the sending neuron's).
+2. Damage tool: target (Vision or Brain), type (rewire or silence), % intact, seed. The neurons being read are never damaged. A connection that crosses two belongs to the SENDING neuron's region (decided 2026-12-02).
 3. Readout from Trunk only: 708 motor neurons plus the 1,500 most active nerve-cord neurons.
 4. Experiment runner: resumable, one saved result per condition, summary table.
 5. Vision shock and recovery measures (50% of photoreceptors, 40 decisions; recovered = at least 0.9 of earlier polarization for 10 decisions). Values are initial picks.
@@ -42,6 +45,8 @@ All flocking results here are **TAUGHT** (the teacher sees true positions; the f
 ## 3D additions (proposal, not yet agreed in detail)
 
 Positions in a wrap-around box; flies steer left/right and up/down (so two readout outputs); other flies drawn above or below the horizon in the same 32x64 view; 3D collisions, teacher and polarization; recompute chance, blind and the pilot gate.
+
+Open for the user: how "rewired" is defined (whole graph vs within region-to-region groups); whether to recalibrate signals after damage; shock timing; 2D+3D vs 3D only; review protocol amendment 1.
 
 ## Target schedule (estimates)
 
@@ -57,6 +62,8 @@ Run time estimate (2026-11-27): about 250 GPU hours for 428 conditions. 3D speed
 ## Log
 
 ### 2026-12-02, overnight (00:25 onward)
+- **07:59, all computing stopped.** Damage on the real wiring (200-211; undamaged 0.580, blind 0.323): vision silence 75% / 50% intact 0.280 / 0.231; brain silence 75% / 0% 0.244 / 0.214; vision rewire 0% 0.189; brain rewire 0% 0.330 (flies at full lock). Every condition is at blind level or below. Shock: 0.554, not informative (flock still forming). Nine damage conditions and the rewired-graph shock not run. Report: `MORNING-REPORT.md`.
+- 07:01: reordered remaining damage runs (75% levels first) after seeing the heavy ones collapse.
 - 05:40, rewired graph blind (200-211): 0.323, so sight adds +0.383 (se 0.068, 11 of 12), against +0.257 for the real wiring. Blind polarization is identical layout by layout in both graphs and equals the starting headings' polarization: blind flies never change their relative headings. Damage runs on the real wiring started 05:40.
 - 05:20, rewired graph on comparison layouts 200-211: **0.705** vs real 0.580; paired difference rewired minus real +0.126 (se 0.066), rewired higher on 9 of 12. One rewire, one training seed, and confounded (below).
 - **05:00, first degree-preserving rewire (1 graph, 1 training seed, layouts 100-111): 0.681, higher than the real wiring's 0.432.** Teacher correlation 0.42 vs 0.025. Opposite to the RQ1 hypothesis, but see the next line.
