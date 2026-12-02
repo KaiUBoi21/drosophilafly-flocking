@@ -57,6 +57,8 @@ Run time estimate (2026-11-27): about 250 GPU hours for 428 conditions. 3D speed
 ## Log
 
 ### 2026-12-02, overnight (00:25 onward)
+- 05:40, rewired graph blind (200-211): 0.323, so sight adds +0.383 (se 0.068, 11 of 12), against +0.257 for the real wiring. Blind polarization is identical layout by layout in both graphs and equals the starting headings' polarization: blind flies never change their relative headings. Damage runs on the real wiring started 05:40.
+- 05:20, rewired graph on comparison layouts 200-211: **0.705** vs real 0.580; paired difference rewired minus real +0.126 (se 0.066), rewired higher on 9 of 12. One rewire, one training seed, and confounded (below).
 - **05:00, first degree-preserving rewire (1 graph, 1 training seed, layouts 100-111): 0.681, higher than the real wiring's 0.432.** Teacher correlation 0.42 vs 0.025. Opposite to the RQ1 hypothesis, but see the next line.
 - **05:10, likely design flaw (CPU check, `results/read-input-check.json`):** in the real wiring the neurons being read get 0.15% of their input from Vision neurons (8% of them have any direct Vision input; median 3 steps from the eyes). After rewiring the whole graph it is 44% (99.8%; 1 step). The global rewire connects the eyes straight to the read neurons, so with a Trunk-only readout this comparison does not isolate "wiring beyond degree".
 - 05:15: built a prototype rewire that swaps connections only within the same region-to-region group (`scripts/make_block_rewire.py`): degrees kept, Vision share of read-neuron input stays 0.18%. NOT trained and not adopted; **user to decide**.

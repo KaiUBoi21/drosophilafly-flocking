@@ -1,8 +1,8 @@
 # Project progress
 
-Updated 2026-12-02 05:03. Deadline: paper 2026-12-31. All flocking results are **TAUGHT**.
+Updated 2026-12-02 05:40. Deadline: paper 2026-12-31. All flocking results are **TAUGHT**.
 
-**Now:** running trunk-rewire_00-s2__intact (started 05:01)
+**Now:** running pilot-trunk-real-s2__vision-silence-50 (started 05:40)
 
 
 
@@ -15,7 +15,9 @@ Updated 2026-12-02 05:03. Deadline: paper 2026-12-31. All flocking results are *
 | pilot-trunk-real-s2__intact | done |  | polarization 0.580 (finished earlier) |
 | Trunk readout confirmation (layouts 200-211) | PASS |  | intact 0.580, blind 0.323 |
 | trunk-rewire_00-s2 | done |  | polarization 0.681 (finished earlier) |
-| trunk-rewire_00-s2__intact | running |  | started 05:01, estimate 20 min |
+| trunk-rewire_00-s2__intact | done | 19.5 | polarization 0.705, finished 05:20 |
+| trunk-rewire_00-s2__blind | done | 19.5 | polarization 0.323, finished 05:40 |
+| pilot-trunk-real-s2__vision-silence-50 | running |  | started 05:40, estimate 21 min |
 
 ## Training
 | Training run | Round | Layouts | Polarization | Held-out corr |
@@ -36,7 +38,8 @@ Updated 2026-12-02 05:03. Deadline: paper 2026-12-31. All flocking results are *
 |---|---|---|---|---|---|
 | pilot-trunk-real-s2__blind | 12 | 0.323 (sd 0.17) | 0.30 | 0.25 | 0.00 |
 | pilot-trunk-real-s2__intact | 12 | 0.580 (sd 0.16) | 0.35 | 0.75 | 1.00 |
-| trunk-rewire_00-s2__intact | 1 | 0.929 (sd 0.00) | 0.83 | 1.00 |  |
+| trunk-rewire_00-s2__blind | 12 | 0.323 (sd 0.17) | 0.29 | 0.25 |  |
+| trunk-rewire_00-s2__intact | 12 | 0.705 (sd 0.18) | 0.56 | 0.83 |  |
 
 ## Graphs
 ![training](figures/training.svg)
